@@ -1,0 +1,2888 @@
+/*
+Theme Name: Bharat AI Marketing
+Author: gohelkunjan
+Author URI: https://profiles.wordpress.org/gohelkunjan/
+Description: A high-conversion, futuristic Block Theme designed for AI SaaS, digital marketing agencies, and technology startups. Features dark mode aesthetics, glassmorphism effects, a data-rich dashboard hero, and conversion-optimized patterns. Fully compatible with the Bharat AI Marketing Pro Addon companion plugin to unlock premium global styling variations (Luxury Gold, Neon Cyberpunk, Midnight Emerald, Slate Tech) and interactive FSE block elements.
+Requires at least: 6.4
+Tested up to: 7.0
+Requires PHP: 7.4
+Version: 2.2.2
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bharat-ai-marketing
+Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, wide-blocks
+
+Bharat AI Marketing WordPress Theme, (C) 2026 gohelkunjan.
+Bharat AI Marketing is distributed under the terms of the GNU GPL.
+
+Copyright (C) 2026 gohelkunjan
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* ===================================
+   DESIGN SYSTEM UTILITIES
+   =================================== */
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Glassmorphism Card --- */
+.bharat-glass {
+    background: rgba(255, 255, 255, 0.02) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden !important;
+}
+
+.bharat-glass:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 25%, transparent) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent);
+}
+
+/* --- Gradient Headline Text --- */
+.bharat-gradient-text {
+    background: linear-gradient(135deg, var(--wp--preset--color--primary) 0%, var(--wp--preset--color--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent));
+}
+
+/* --- Premium Scrollbar --- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050B14;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1F2937;
+    border-radius: 5px;
+    border: 2px solid #050B14;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #374151;
+}
+
+.bharat-main-inner {
+    padding-top: 8.5rem !important;
+    padding-bottom: 4rem !important;
+}
+
+.bharat-main-inner .wp-block-post-title,
+.bharat-main-inner .wp-block-heading {
+    margin-bottom: 1.5rem !important;
+}
+
+/* --- Hero Background Ambience --- */
+.bharat-hero-bg {
+    position: relative;
+    overflow: hidden;
+}
+
+.bharat-hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -15%;
+    width: 55%;
+    height: 55%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--secondary) 15%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bharat-hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    right: -15%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bharat-hero-bg>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Pill Badge --- */
+.bharat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent);
+    border-radius: 9999px;
+    color: var(--wp--preset--color--primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Mockup Window (CSS-only Dashboard) --- */
+.bharat-mockup-window {
+    background: linear-gradient(180deg, #111827 0%, #060d18 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 242, 255, 0.08);
+    overflow: hidden;
+}
+
+.bharat-mockup-header {
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.bharat-mockup-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #374151;
+}
+
+.bharat-mockup-dot:nth-child(1) {
+    background: #EF4444;
+}
+
+.bharat-mockup-dot:nth-child(2) {
+    background: #F59E0B;
+}
+
+.bharat-mockup-dot:nth-child(3) {
+    background: #10B981;
+}
+
+.bharat-mockup-content {
+    padding: 2rem;
+}
+
+/* --- Icon Box --- */
+.bharat-icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* --- Testimonial Stars --- */
+.bharat-stars {
+    color: #F59E0B;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+/* --- Buttons --- */
+.wp-block-button__link {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wp-block-button__link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--wp--preset--color--primary) 25%, transparent);
+}
+
+.is-style-outline .wp-block-button__link:hover {
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* --- Global Section Padding & Margin Normalization --- */
+/* Enforce extremely consistent and balanced vertical spacing across all sections of the site,
+   eliminating double-padding gaps between consecutive dark has-background blocks */
+.wp-block-group.alignfull.has-background {
+    padding-top: clamp(2rem, 4vw, 3rem) !important;
+    padding-bottom: clamp(2rem, 4vw, 3rem) !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Clear vertical offsets for the Hero section so it can still clear the floating header */
+.wp-block-group.alignfull.has-background.bharat-hero-bg {
+    padding-top: 9rem !important;
+}
+
+/* --- Separator Line --- */
+.bharat-separator {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent), transparent);
+    margin: 0;
+}
+
+/* --- Stat Counter --- */
+.bharat-stat-value {
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* --- Glass Header --- */
+.bharat-floating-header {
+    position: fixed;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(95%, 1440px);
+    background: color-mix(in srgb, var(--wp--preset--color--surface) 85%, transparent) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px;
+    z-index: 1000;
+    padding: 0.75rem 1.5rem !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.bharat-floating-header:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px color-mix(in srgb, var(--wp--preset--color--primary) 5%, transparent);
+}
+
+/* --- Global Custom Site Logo & Logo Wrapper Constraints --- */
+.wp-block-site-logo,
+.custom-logo-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    max-height: 36px !important;
+    max-width: 150px !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+.custom-logo,
+.wp-block-site-logo img,
+.wp-block-site-logo .custom-logo,
+.wp-block-site-logo__image {
+    max-height: 36px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Remove any accidental background colors, borders, or boxes on the logo+title parent group and all nested groups */
+.bharat-floating-header .wp-block-group,
+.bharat-floating-header .wp-block-group__inner-container,
+.bharat-floating-header div:not(.bharat-floating-header):has(.wp-block-site-logo),
+.bharat-floating-header div:not(.bharat-floating-header):has(.custom-logo-link) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* --- Hero Background Ambience --- */
+.bharat-hero-bg {
+    position: relative;
+    overflow: hidden;
+    padding-top: 8rem !important;
+    /* Extra padding for floating header */
+}
+
+.bharat-hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--secondary) 20%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse-slow 15s infinite alternate;
+}
+
+.bharat-hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse-slow 12s infinite alternate-reverse;
+}
+
+@keyframes pulse-slow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(5%, 5%) scale(1.1);
+    }
+}
+
+.bharat-hero-bg>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Pill Badge --- */
+.bharat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 25%, transparent);
+    border-radius: 9999px;
+    color: var(--wp--preset--color--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 2rem;
+}
+
+/* --- Mockup Window (CSS-only Dashboard) --- */
+.bharat-mockup-window {
+    background: linear-gradient(180deg, #101827 0%, #060d18 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 40px 80px -12px rgba(0, 0, 0, 0.8), 0 0 60px color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bharat-mockup-window:hover {
+    transform: perspective(1000px) rotateY(-2deg) rotateX(1deg) translateY(-10px) !important;
+}
+
+.bharat-mockup-header {
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bharat-mockup-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.bharat-mockup-dot:nth-child(1) {
+    background: #FF5F57;
+}
+
+.bharat-mockup-dot:nth-child(2) {
+    background: #FEBC2E;
+}
+
+.bharat-mockup-dot:nth-child(3) {
+    background: #28C840;
+}
+
+.bharat-mockup-content {
+    padding: 2.5rem;
+}
+
+.bharat-mockup-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Icon Box --- */
+.bharat-icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* --- Testimonial Stars --- */
+.bharat-stars {
+    color: #F59E0B;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+/* --- Buttons --- */
+.wp-block-button__link {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wp-block-button__link:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--wp--preset--color--primary) 35%, transparent);
+}
+
+.is-style-outline .wp-block-button__link {
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background: transparent !important;
+    color: #F3F4F6 !important;
+}
+
+.is-style-outline .wp-block-button__link:hover {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    box-shadow: none;
+}
+
+/* --- Separator Line --- */
+.bharat-separator {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.3), transparent);
+    margin: 0;
+}
+
+/* --- Stat Counter --- */
+.bharat-stat-value {
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* --- Header Alignment (Deprecated by Floating) --- */
+.bharat-header {
+    width: 100%;
+}
+
+/* --- Mobile Navigation Overlay (Dark Theme) --- */
+.wp-block-navigation__responsive-container.is-menu-open {
+    background-color: #050B14 !important;
+    color: #F3F4F6 !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item a {
+    color: #F3F4F6 !important;
+    font-size: 1.25rem;
+    padding: 1rem 0;
+    font-weight: 600;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item a:hover {
+    color: var(--wp--preset--color--primary) !important;
+}
+
+.wp-block-navigation__responsive-container-open {
+    color: #F3F4F6 !important;
+}
+
+/* --- Navigation Typography --- */
+.wp-block-navigation .wp-block-navigation-item a {
+    color: #9CA3AF;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-weight: 500;
+}
+
+.wp-block-navigation .wp-block-navigation-item a:hover {
+    color: #F3F4F6;
+}
+
+.wp-block-navigation .current-menu-item a {
+    color: #F3F4F6 !important;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 782px) {
+    .bharat-mockup-window {
+        margin-top: 2rem;
+    }
+
+    .bharat-badge {
+        font-size: 0.75rem;
+    }
+
+    /* Extra padding reduction on smaller mobile viewports for a snugger fit */
+    .wp-block-group.alignfull {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .bharat-glass {
+        padding: 1.5rem 1rem !important;
+    }
+}
+
+/* --- Pricing Card Button Alignment --- */
+/* Make each pricing column a vertical flex container so the button always sits at the bottom */
+.bharat-pricing-card {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    /* Override the inherited overflow:hidden from .bharat-glass so the
+       "Most Popular" badge (position:absolute; top:-13px) is not clipped. */
+    overflow: visible !important;
+}
+
+/* Restore the glassmorphism blur layer via a pseudo-element.
+   overflow:visible breaks backdrop-filter on the element itself in some
+   browsers, so we paint it on an inset ::before instead. */
+.bharat-pricing-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Ensure card content sits above the pseudo-element blur layer */
+.bharat-pricing-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.bharat-pricing-card .wp-block-buttons {
+    margin-top: auto !important;
+    padding-top: 2rem;
+}
+
+/* --- Popular / Highlighted Pricing Card --- */
+.bharat-pricing-card--popular {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent),
+        0 8px 40px rgba(0, 0, 0, 0.3),
+        0 0 60px color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+    transform: translateY(-4px) scale(1.015);
+}
+
+.bharat-pricing-card--popular:hover {
+    transform: translateY(-10px) scale(1.015) !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 55%, transparent) !important;
+}
+
+
+/* --- Navigation & Overlay Fixes --- */
+
+/* Hamburger toggle button */
+.wp-block-navigation__responsive-container-open {
+    padding: 6px !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--wp--preset--color--text) !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.wp-block-navigation__responsive-container-open:hover {
+    color: var(--wp--preset--color--primary) !important;
+    transform: scale(1.1);
+}
+
+/* ===== PREMIUM MOBILE MENU OVERLAY ===== */
+.wp-block-navigation__responsive-container.is-menu-open {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 999999 !important;
+    background: radial-gradient(circle at top left, #0B1524 0%, #050B14 100%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    animation: bharat-menu-fadein 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bharat-menu-fadein {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Close button - "X" icon */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
+    position: fixed !important;
+    top: 1.5rem !important;
+    right: 1.5rem !important;
+    z-index: 1000001 !important;
+    width: 48px !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 14px !important;
+    color: #F3F4F6 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    padding: 0 !important;
+    backdrop-filter: blur(10px);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close:hover {
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    color: var(--wp--preset--color--primary) !important;
+    transform: rotate(90deg) scale(1.05);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close svg {
+    width: 24px !important;
+    height: 24px !important;
+    stroke-width: 2px !important;
+}
+
+/* Menu content container */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    padding: 6rem 2rem 4rem !important;
+    margin: 0 auto !important;
+    gap: 0.5rem !important;
+}
+
+/* Individual menu links */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+    width: 100% !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+    list-style: none !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 1.25rem 0.5rem !important;
+    color: #F3F4F6 !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    letter-spacing: -0.01em;
+    transition: all 0.3s ease !important;
+    position: relative;
+    opacity: 0.9;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content:hover {
+    color: var(--wp--preset--color--primary) !important;
+    padding-left: 1.25rem !important;
+    opacity: 1;
+}
+
+/* Accent bar for main items only */
+.wp-block-navigation__responsive-container.is-menu-open > .wp-block-navigation__responsive-container-content > .wp-block-navigation-item > .wp-block-navigation-item__content::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 4px;
+    height: 1.5rem;
+    background: linear-gradient(to bottom, var(--wp--preset--color--primary), var(--wp--preset--color--secondary));
+    border-radius: 2px;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open > .wp-block-navigation__responsive-container-content > .wp-block-navigation-item > .wp-block-navigation-item__content:hover::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* ===== SUBMENU IMPROVEMENTS ===== */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+    display: flex !important; /* Force show for now, but better to let WP handle is-open */
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 0.5rem 0 1rem 1.5rem !important;
+    margin: 0 !important;
+    background: transparent !important;
+    position: static !important;
+    box-shadow: none !important;
+    border-left: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+    gap: 0.25rem !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item {
+    border-bottom: none !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+    font-size: 1.0625rem !important;
+    font-weight: 500 !important;
+    color: #9CA3AF !important;
+    padding: 0.75rem 0.5rem !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+    color: var(--wp--preset--color--primary) !important;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 5%, transparent) !important;
+    border-radius: 8px;
+    padding-left: 1rem !important;
+}
+
+/* Submenu bullet indicator */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content::before {
+    content: '→';
+    font-size: 0.8em;
+    margin-right: 0.75rem;
+    opacity: 0.4;
+    transition: all 0.2s ease;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover::before {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+/* Parent toggle */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-submenu__toggle {
+    margin-left: auto;
+    color: #4B5563 !important;
+    transition: transform 0.3s ease;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .has-child .wp-block-navigation-item__content:hover .wp-block-navigation-submenu__toggle {
+    color: var(--wp--preset--color--primary) !important;
+}
+
+
+
+/* --- Comprehensive Responsive Fixes (iPad & Mobile) --- */
+@media (max-width: 1024px) {
+    .bharat-floating-header {
+        width: calc(100% - 2rem);
+        top: 0.75rem;
+        border-radius: 8px;
+        padding: 0.5rem 1rem !important;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .bharat-main-inner,
+    .bharat-hero-bg {
+        padding-top: 5.5rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    .bharat-footer {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        text-align: center;
+    }
+
+    /* 2 Column layout for Product and Company on mobile */
+    .bharat-footer .wp-block-columns {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 2rem !important;
+    }
+    
+    .bharat-footer .wp-block-column:nth-child(2),
+    .bharat-footer .wp-block-column:nth-child(3) {
+        flex-basis: calc(50% - 1rem) !important;
+        width: calc(50% - 1rem) !important;
+        text-align: left;
+    }
+
+    .bharat-footer .wp-block-column:nth-child(1),
+    .bharat-footer .wp-block-column:nth-child(4) {
+        flex-basis: 100% !important;
+        width: 100% !important;
+        text-align: center;
+    }
+
+    .bharat-footer-bottom {
+        justify-content: center !important;
+        text-align: center;
+    }
+    
+    .bharat-social-icons {
+        justify-content: center !important;
+    }
+
+    .bharat-mockup-stats {
+        gap: 0.5rem;
+        grid-template-columns: 1fr !important;
+    }
+
+    .bharat-mockup-stats > div {
+        padding: 0.5rem !important;
+    }
+
+    .bharat-mockup-window {
+        transform: none !important;
+        margin-top: 2rem;
+    }
+
+    .bharat-gradient-text {
+        font-size: 2.25rem !important;
+    }
+
+    .wp-block-buttons {
+        justify-content: center !important;
+    }
+
+    .wp-block-button {
+        width: 100%;
+    }
+
+    .wp-block-button__link {
+        width: 100% !important;
+        text-align: center;
+    }
+
+    /* Standardize columns */
+    .wp-block-columns {
+        gap: 2rem !important;
+    }
+
+    /* Consistent outer padding on all full-width sections on mobile/tablet to prevent content from touching screen edges */
+    .wp-block-group.alignfull {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+
+    /* Consistent responsive inner padding for styled glass cards */
+    .bharat-glass {
+        padding: 2rem 1.5rem !important;
+    }
+
+    /* Container Spacing for Mobile/iPad */
+    .bharat-testimonials-grid,
+    .bharat-team-grid {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        gap: 2rem !important;
+    }
+
+    .bharat-faq-wrapper details {
+        margin: 8px 0 !important;
+    }
+}
+
+/* --- Desktop Alignment Fix (1025px+) --- */
+/* Ensures content sections have minimum horizontal padding so they never
+   bleed to the viewport edge on medium-large screens (1025px – 1440px). */
+@media (min-width: 1025px) {
+
+    /* Constrained section inner content: mirror floating header side padding */
+    .wp-block-group.alignfull > .alignwide,
+    .wp-block-group.alignfull > .wp-block-columns,
+    .wp-block-group.alignfull > .wp-block-heading,
+    .wp-block-group.alignfull > p,
+    .wp-block-group.alignfull > .wp-block-group:not(.alignfull):not(.alignwide) {
+        padding-left: clamp(1.5rem, 3vw, 4rem);
+        padding-right: clamp(1.5rem, 3vw, 4rem);
+    }
+
+    /* On very wide screens (>1440px) the clamp resolves to 4rem max.
+       Reset padding for blocks that are already at or beyond the wide size
+       so they don't get double-padded. */
+    @media (min-width: 1440px) {
+        .wp-block-group.alignfull > .alignwide,
+        .wp-block-group.alignfull > .wp-block-columns {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    /* Hero background: increase top padding to clear the taller desktop header */
+    .bharat-hero-bg {
+        padding-top: 9rem !important;
+    }
+
+    /* Main inner pages top padding */
+    .bharat-main-inner {
+        padding-top: 9rem !important;
+    }
+
+    /* Footer: cap at wide size and add side padding for mid-range screens */
+    .bharat-footer {
+        padding-left: clamp(1.5rem, 3vw, 4rem) !important;
+        padding-right: clamp(1.5rem, 3vw, 4rem) !important;
+    }
+}
+
+/* --- Centering Logic for Desktop Footer --- */
+.bharat-footer .alignwide,
+.bharat-footer .bharat-footer-bottom {
+    max-width: 1440px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+}
+
+
+/* --- Scroll to Top Button --- */
+#bharat-scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--wp--preset--color--primary), var(--wp--preset--color--secondary));
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+#bharat-scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#bharat-scroll-top:hover {
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--wp--preset--color--primary) 50%, transparent);
+    transform: translateY(-3px);
+}
+
+#bharat-scroll-top svg {
+    color: #FFFFFF;
+    width: 20px;
+    height: 20px;
+}
+
+/* --- Footer --- */
+.bharat-footer {
+    padding-left: max(var(--wp--preset--spacing--md), calc((100vw - 1280px) / 2)) !important;
+    padding-right: max(var(--wp--preset--spacing--md), calc((100vw - 1280px) / 2)) !important;
+}
+
+.bharat-footer-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    margin: 2rem 0;
+}
+
+/* --- Premium Pagination Styling --- */
+.wp-block-query-pagination {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin-top: 4rem !important;
+}
+
+.wp-block-query-pagination a,
+.wp-block-query-pagination .page-numbers {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 10px !important;
+    color: #9CA3AF !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+.wp-block-query-pagination a:hover {
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    color: var(--wp--preset--color--primary) !important;
+    transform: translateY(-2px) !important;
+}
+
+.wp-block-query-pagination .current {
+    background: linear-gradient(135deg, var(--wp--preset--color--primary), var(--wp--preset--color--secondary)) !important;
+    border: none !important;
+    color: var(--wp--preset--color--base) !important;
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+}
+
+.wp-block-query-pagination-previous,
+.wp-block-query-pagination-next {
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+}
+
+.wp-block-query-pagination .dots {
+    color: #4B5563 !important;
+    font-weight: 800 !important;
+    padding: 0 4px !important;
+}
+
+/* ===== WOOCOMMERCE PREMIUM STYLING ===== */
+body.woocommerce main,
+body.woocommerce-cart main,
+body.woocommerce-checkout main,
+body.archive.tax-product_cat main,
+body.woocommerce .bharat-main-inner,
+body.woocommerce-cart .bharat-main-inner,
+body.woocommerce-checkout .bharat-main-inner {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+}
+
+/* Premium Page Headings for WooCommerce */
+body.woocommerce h1.woocommerce-products-header__title,
+body.woocommerce-cart .bharat-main-inner h1,
+body.woocommerce-checkout .bharat-main-inner h1,
+body.woocommerce .wc-block-cart__title,
+body.woocommerce .wc-block-checkout__title,
+body.woocommerce .bharat-main-inner > .wp-block-post-title,
+.woocommerce-products-header__title {
+    font-size: clamp(2.5rem, 5vw, 4rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    margin-bottom: 2.5rem !important;
+    background: linear-gradient(135deg, #F3F4F6 0%, #9CA3AF 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    line-height: 1.1 !important;
+    display: block !important;
+}
+
+/* Shop specific adjustment */
+.woocommerce-products-header {
+    margin-bottom: 4rem !important;
+}
+
+/* Breadcrumbs styling */
+.woocommerce-breadcrumb {
+    margin-bottom: 2.5rem !important;
+    font-size: 0.9375rem !important;
+    color: #9CA3AF !important;
+    display: block !important;
+    padding-top: 1rem !important;
+}
+
+.woocommerce-breadcrumb a {
+    color: var(--wp--preset--color--primary) !important;
+    text-decoration: none !important;
+}
+
+/* Product Card Styling Improvements */
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 1.5rem !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    margin-bottom: 2rem !important;
+}
+
+.woocommerce ul.products li.product:hover {
+    transform: translateY(-10px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+.woocommerce ul.products li.product img {
+    border-radius: 12px !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    color: #F3F4F6 !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    margin: 1.25rem 0 0.75rem !important;
+    line-height: 1.3 !important;
+}
+
+.woocommerce ul.products li.product .price {
+    color: var(--wp--preset--color--primary) !important;
+    font-weight: 700 !important;
+    font-size: 1.125rem !important;
+}
+
+/* Cart & Checkout block styling */
+.wc-block-cart, .wc-block-checkout, .woocommerce-cart-form, .cart-collaterals {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 24px !important;
+    padding: 2.5rem !important;
+    backdrop-filter: blur(10px);
+}
+
+/* ============================================================================
+   LIGHT MODE OVERRIDES (PRISMATIC LIGHT & GENERAL LIGHT THEME ADJUSTMENTS)
+   ============================================================================ */
+
+body.has-light-base-background-color {
+    /* Reset scrollbar colors in light mode */
+    --scrollbar-track-bg: #F1F5F9;
+    --scrollbar-thumb-bg: #CBD5E1;
+    --scrollbar-thumb-hover-bg: #94A3B8;
+}
+
+body.has-light-base-background-color::-webkit-scrollbar-track,
+html.has-light-base-background-color::-webkit-scrollbar-track {
+    background: #F1F5F9 !important;
+}
+
+body.has-light-base-background-color::-webkit-scrollbar-thumb,
+html.has-light-base-background-color::-webkit-scrollbar-thumb {
+    background: #CBD5E1 !important;
+    border: 2px solid #F1F5F9 !important;
+}
+
+body.has-light-base-background-color::-webkit-scrollbar-thumb:hover,
+html.has-light-base-background-color::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8 !important;
+}
+
+/* Glass cards styling */
+body.has-light-base-background-color .bharat-glass {
+    background: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02) !important;
+}
+
+body.has-light-base-background-color .bharat-glass:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 0 25px color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+}
+
+/* Floating header styling */
+body.has-light-base-background-color .bharat-floating-header {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.has-light-base-background-color .bharat-floating-header:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.1), 0 0 20px color-mix(in srgb, var(--wp--preset--color--primary) 5%, transparent) !important;
+}
+
+/* Outline Buttons */
+body.has-light-base-background-color .is-style-outline .wp-block-button__link {
+    border: 1px solid rgba(15, 23, 42, 0.15) !important;
+    color: var(--wp--preset--color--text, #0F172A) !important;
+    background: transparent !important;
+}
+
+body.has-light-base-background-color .is-style-outline .wp-block-button__link:hover {
+    border-color: var(--wp--preset--color--primary) !important;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 6%, transparent) !important;
+    color: var(--wp--preset--color--primary) !important;
+    box-shadow: none !important;
+}
+
+/* Hero Section */
+body.has-light-base-background-color .bharat-hero-bg::before {
+    background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--secondary) 10%, transparent) 0%, transparent 70%) !important;
+}
+
+body.has-light-base-background-color .bharat-hero-bg::after {
+    background: radial-gradient(circle, color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent) 0%, transparent 70%) !important;
+}
+
+body.has-light-base-background-color .bharat-mockup-window {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.06), 0 0 35px color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent) !important;
+}
+
+body.has-light-base-background-color .bharat-mockup-header {
+    background: rgba(15, 23, 42, 0.02) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+body.has-light-base-background-color .bharat-mockup-header span {
+    color: var(--wp--preset--color--text-muted) !important;
+}
+
+body.has-light-base-background-color .bharat-mockup-stats > div {
+    background: rgba(15, 23, 42, 0.02) !important;
+}
+
+body.has-light-base-background-color .bharat-mockup-content > div:nth-child(2) {
+    background: rgba(15, 23, 42, 0.01) !important;
+    border: 1px solid rgba(15, 23, 42, 0.05) !important;
+}
+
+body.has-light-base-background-color .bharat-mockup-content span {
+    color: var(--wp--preset--color--text-muted) !important;
+}
+
+/* FAQ Accordion details card & answers */
+body.has-light-base-background-color .bharat-faq-wrapper details {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.has-light-base-background-color .bharat-faq-wrapper details[open] {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Team Grid placeholder gradients, overlays and socials */
+body.has-light-base-background-color .bharat-team-card {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.has-light-base-background-color .bharat-team-card:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--secondary) 40%, transparent) !important;
+    box-shadow: 0 25px 50px rgba(15, 23, 42, 0.08), 0 0 35px color-mix(in srgb, var(--wp--preset--color--secondary) 10%, transparent) !important;
+}
+
+body.has-light-base-background-color .bharat-team-photo-wrap {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent), color-mix(in srgb, var(--wp--preset--color--secondary) 8%, transparent)) !important;
+}
+
+body.has-light-base-background-color .bharat-team-photo-placeholder {
+    color: var(--wp--preset--color--primary) !important;
+}
+
+body.has-light-base-background-color .bharat-team-photo-overlay {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.6) 0%, transparent 100%) !important;
+}
+
+body.has-light-base-background-color .bharat-team-social-link {
+    background: rgba(15, 23, 42, 0.03) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    color: var(--wp--preset--color--text-muted) !important;
+}
+
+body.has-light-base-background-color .bharat-team-social-link:hover {
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    color: var(--wp--preset--color--primary) !important;
+}
+
+/* Testimonials Grid */
+body.has-light-base-background-color .bharat-testimonial-card {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02) !important;
+}
+
+body.has-light-base-background-color .bharat-testimonial-card:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent) !important;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 0 25px color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent) !important;
+}
+
+body.has-light-base-background-color .bharat-tc-author {
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+body.has-light-base-background-color .bharat-tc-avatar {
+    color: #FFFFFF !important;
+}
+
+/* Blog post cards & date dividers */
+body.has-light-base-background-color .bharat-blog-grid .wp-block-post {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.has-light-base-background-color .bharat-blog-grid .wp-block-post:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 25%, transparent) !important;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 0 25px color-mix(in srgb, var(--wp--preset--color--primary) 6%, transparent) !important;
+}
+
+body.has-light-base-background-color .bharat-blog-grid .wp-block-post-date {
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Stats counter container & dividers */
+body.has-light-base-background-color .bharat-stats-container {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.has-light-base-background-color .bharat-stat-item:not(:last-child)::after {
+    background: rgba(15, 23, 42, 0.08) !important;
+}
+
+@media (max-width: 1024px) {
+    body.has-light-base-background-color .bharat-stat-item:nth-child(1),
+    body.has-light-base-background-color .bharat-stat-item:nth-child(2) {
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body.has-light-base-background-color .bharat-stat-item {
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    }
+}
+
+/* WooCommerce overrides */
+body.has-light-base-background-color.woocommerce ul.products li.product,
+body.has-light-base-background-color.woocommerce-page ul.products li.product {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.has-light-base-background-color.woocommerce ul.products li.product:hover {
+    background: #ffffff !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+    box-shadow: 0 25px 50px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.has-light-base-background-color.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    color: var(--wp--preset--color--text) !important;
+}
+
+body.has-light-base-background-color.woocommerce-breadcrumb {
+    color: var(--wp--preset--color--text-muted) !important;
+}
+
+body.has-light-base-background-color .wc-block-cart,
+body.has-light-base-background-color .wc-block-checkout,
+body.has-light-base-background-color .woocommerce-cart-form,
+body.has-light-base-background-color .cart-collaterals {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.has-light-base-background-color.woocommerce h1.woocommerce-products-header__title,
+body.has-light-base-background-color.woocommerce-cart .bharat-main-inner h1,
+body.has-light-base-background-color.woocommerce-checkout .bharat-main-inner h1,
+body.has-light-base-background-color.woocommerce .wc-block-cart__title,
+body.has-light-base-background-color.woocommerce .wc-block-checkout__title,
+body.has-light-base-background-color.woocommerce .bharat-main-inner > .wp-block-post-title,
+body.has-light-base-background-color .woocommerce-products-header__title {
+    background: linear-gradient(135deg, var(--wp--preset--color--text) 0%, var(--wp--preset--color--text-muted) 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+}
+
+/* Footer bottom divider in light mode */
+body.has-light-base-background-color .bharat-footer-divider {
+    background: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Solid Primary Buttons text color in light mode */
+body.has-light-base-background-color .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+    color: #FFFFFF !important;
+}
+
+/* Input Fields overrides in light mode */
+body.has-light-base-background-color input:not([type="submit"]):not([type="button"]):not([type="range"]),
+body.has-light-base-background-color textarea,
+body.has-light-base-background-color select {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.15) !important;
+    color: #0F172A !important;
+}
+
+body.has-light-base-background-color input:not([type="submit"]):not([type="button"]):not([type="range"]):focus,
+body.has-light-base-background-color textarea:focus,
+body.has-light-base-background-color select:focus {
+    border-color: var(--wp--preset--color--primary, #00F2FF) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--wp--preset--color--primary, #00F2FF) 20%, transparent) !important;
+}
+
+body.has-light-base-background-color input::placeholder,
+body.has-light-base-background-color textarea::placeholder {
+    color: #64748B !important;
+    opacity: 0.85 !important;
+}
+
+/* ROI pricing calculator light mode text and slider container overrides */
+body.has-light-base-background-color #bharat-pro-calc-queries {
+    color: #0F172A !important;
+}
+
+body.has-light-base-background-color .bharat-pro-calc-slider,
+body.has-light-base-background-color input[type="range"].bharat-pro-calc-slider,
+body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* --- Footer Block Editor Mismatch Avoidance Styles --- */
+.wp-block-group.alignfull.bharat-footer {
+    padding-top: var(--wp--preset--spacing--lg) !important;
+    padding-bottom: var(--wp--preset--spacing--md) !important;
+    border-top: 1px solid var(--wp--preset--color--surface) !important;
+}
+
+.bharat-footer .wp-block-columns {
+    gap: var(--wp--preset--spacing--lg) !important;
+}
+
+
+/* ===================================
+   FEATURE 1: TRUST BAR
+   =================================== */
+
+.bharat-trust-bar {
+    padding: 2rem 1.5rem 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --- Stat Badges --- */
+.bharat-trust-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.bharat-trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--wp--preset--color--text-muted);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.bharat-trust-badge:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.bharat-trust-badge__icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--wp--preset--color--primary);
+}
+
+.bharat-trust-badge__icon--star   { color: #f59e0b; }
+.bharat-trust-badge__icon--shield { color: #10b981; }
+.bharat-trust-badge__icon--bolt   { color: #06b6d4; }
+.bharat-trust-badge__icon--money  { color: #8b5cf6; }
+
+.bharat-trust-badge__count {
+    font-weight: 700;
+    color: var(--wp--preset--color--text);
+    font-size: 0.875rem;
+}
+
+.bharat-trust-badge__label {
+    color: var(--wp--preset--color--text-muted);
+}
+
+.bharat-trust-divider {
+    display: inline-block;
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 0.25rem;
+    flex-shrink: 0;
+}
+
+/* --- Marquee Label --- */
+.bharat-trust-marquee-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--wp--preset--color--text-muted);
+    opacity: 0.6;
+    margin: 0 0 1rem;
+}
+
+/* --- Infinite CSS Marquee --- */
+.bharat-trust-marquee-wrap {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.bharat-trust-marquee {
+    overflow: hidden;
+}
+
+.bharat-trust-marquee__track {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    width: max-content;
+    animation: bharat-marquee-scroll 28s linear infinite;
+}
+
+.bharat-trust-marquee__track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes bharat-marquee-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.bharat-trust-logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--wp--preset--color--text, #F3F4F6);
+    opacity: 0.75;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.bharat-trust-logo:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* --- Trust Bar Responsive --- */
+@media (max-width: 640px) {
+    .bharat-trust-divider { display: none; }
+    .bharat-trust-badges  { gap: 0.5rem; flex-wrap: wrap; }
+    .bharat-trust-badge   { font-size: 0.75rem; padding: 0.4rem 0.6rem; flex: 1 1 calc(50% - 0.5rem); justify-content: center; }
+}
+
+
+/* ===================================
+   FEATURE 4: CTA SOCIAL PROOF & TRUST BADGES
+   =================================== */
+
+/* --- Avatar Stack --- */
+.bharat-cta-social-proof {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+}
+
+.bharat-avatar-stack {
+    display: flex;
+    align-items: center;
+}
+
+.bharat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--wp--preset--color--base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: -10px;
+    transition: transform 0.2s ease;
+    position: relative;
+}
+
+.bharat-avatar:first-child { margin-left: 0; }
+
+.bharat-avatar:hover {
+    transform: translateY(-3px);
+    z-index: 1;
+}
+
+.bharat-cta-proof-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.875rem;
+    color: var(--wp--preset--color--text-muted);
+    line-height: 1.4;
+}
+
+.bharat-cta-stars {
+    color: #f59e0b;
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+}
+
+.bharat-cta-proof-text strong {
+    color: var(--wp--preset--color--text);
+    font-weight: 700;
+}
+
+/* --- Trust Guarantee Badge Row --- */
+.bharat-cta-trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bharat-cta-trust-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--wp--preset--color--text-muted);
+}
+
+.bharat-cta-trust-badge svg {
+    color: var(--wp--preset--color--primary);
+    flex-shrink: 0;
+}
+
+.bharat-cta-trust-dot {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* --- CTA Responsive --- */
+@media (max-width: 640px) {
+    .bharat-cta-social-proof { flex-direction: column; gap: 0.5rem; }
+    .bharat-cta-trust-dot    { display: none; }
+    .bharat-cta-trust-row    { gap: 0.5rem; }
+}
+
+
+/* ===================================
+   FEATURE 6: COMPARISON TABLE
+   =================================== */
+
+.bharat-compare-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bharat-compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375rem;
+}
+
+.bharat-compare-table thead th {
+    padding: 1rem 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--wp--preset--color--text-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+}
+
+.bharat-compare-table thead .bharat-compare-feature-col {
+    text-align: left;
+}
+
+.bharat-compare-winner-col {
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 6%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+    border-right: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+}
+
+.bharat-compare-table thead .bharat-compare-winner-col {
+    border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+    border-radius: 12px 12px 0 0;
+}
+
+.bharat-compare-table tbody tr:last-child .bharat-compare-winner-col {
+    border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+    border-radius: 0 0 12px 12px;
+}
+
+.bharat-compare-winner-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--wp--preset--color--primary);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 4px;
+}
+
+.bharat-compare-winner-badge {
+    display: inline-block;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent);
+    color: var(--wp--preset--color--primary);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 35%, transparent);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bharat-compare-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.bharat-compare-table tbody tr:hover {
+    background: rgba(255,255,255,0.02);
+}
+
+.bharat-compare-table tbody td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    color: var(--wp--preset--color--text-muted);
+}
+
+.bharat-compare-table .bharat-compare-feature-col {
+    text-align: left;
+    font-weight: 500;
+    color: var(--wp--preset--color--text);
+}
+
+.bharat-cmp-yes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: color-mix(in srgb, #10b981 15%, transparent);
+    color: #10b981;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, #10b981 30%, transparent);
+}
+
+.bharat-cmp-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(239,68,68,0.1);
+    color: rgba(239,68,68,0.7);
+    font-size: 0.875rem;
+    border: 1px solid rgba(239,68,68,0.2);
+}
+
+.bharat-cmp-partial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(245,158,11,0.1);
+    color: #f59e0b;
+    font-size: 0.875rem;
+    border: 1px solid rgba(245,158,11,0.25);
+}
+
+.bharat-compare-footer {
+    text-align: center;
+    margin-top: 1.75rem;
+    font-size: 0.9375rem;
+}
+
+.bharat-compare-cta-link {
+    color: var(--wp--preset--color--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+.bharat-compare-cta-link:hover { opacity: 0.75; }
+
+@media (max-width: 640px) {
+    .bharat-compare-table { font-size: 0.8125rem; }
+    .bharat-compare-table thead th,
+    .bharat-compare-table tbody td { padding: 0.65rem 0.6rem; }
+}
+
+
+/* ===================================
+   FEATURE 7: PURE-CSS TABBED FEATURES
+   =================================== */
+
+/* Hide radio inputs */
+.bharat-tab-radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* Tab nav */
+.bharat-tabs-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.bharat-tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.bharat-tab-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--wp--preset--color--text-muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.bharat-tab-label:hover {
+    color: var(--wp--preset--color--text);
+    border-color: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+}
+
+.bharat-tab-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Active tab styles via adjacent sibling selector */
+#bharat-tab-1:checked ~ .bharat-tab-nav label[for="bharat-tab-1"],
+#bharat-tab-2:checked ~ .bharat-tab-nav label[for="bharat-tab-2"],
+#bharat-tab-3:checked ~ .bharat-tab-nav label[for="bharat-tab-3"] {
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent);
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 40%, transparent);
+    color: var(--wp--preset--color--primary);
+}
+
+/* Panels — hidden by default */
+.bharat-tab-panel {
+    display: none;
+    border-radius: 16px;
+    padding: 2.5rem;
+}
+
+/* Show active panel */
+#bharat-tab-1:checked ~ #bharat-panel-1,
+#bharat-tab-2:checked ~ #bharat-panel-2,
+#bharat-tab-3:checked ~ #bharat-panel-3 {
+    display: block;
+    animation: bharat-tab-fade 0.25s ease;
+}
+
+@keyframes bharat-tab-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Panel inner two-column layout */
+.bharat-tab-panel__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+/* Badge */
+.bharat-tab-panel__badge {
+    display: inline-block;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent);
+    color: var(--wp--preset--color--primary);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+    padding: 3px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.bharat-tab-panel__title {
+    font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+    font-weight: 700;
+    color: var(--wp--preset--color--text);
+    margin: 0 0 0.75rem;
+    line-height: 1.3;
+}
+
+.bharat-tab-panel__desc {
+    font-size: 0.9375rem;
+    color: var(--wp--preset--color--text-muted);
+    line-height: 1.65;
+    margin: 0 0 1.25rem;
+}
+
+.bharat-tab-panel__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--wp--preset--color--text-muted);
+}
+
+.bharat-tab-check {
+    color: var(--wp--preset--color--primary);
+    font-weight: 700;
+    margin-right: 0.4rem;
+}
+
+/* Mini dashboard mockup */
+.bharat-tab-mockup {
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+}
+
+.bharat-tab-mockup__bar {
+    display: flex;
+    gap: 5px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.bharat-tab-mockup__bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: block;
+}
+
+.bharat-tab-mockup__body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bharat-tab-mockup__row {
+    display: grid;
+    grid-template-columns: 80px 1fr 40px;
+    align-items: center;
+    gap: 8px;
+}
+
+.bharat-tab-mockup__label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+}
+
+.bharat-tab-mockup__progress {
+    height: 6px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.bharat-tab-mockup__progress > div {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.6s ease;
+}
+
+.bharat-tab-mockup__val {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    text-align: right;
+}
+
+.bharat-tab-mockup__badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.2);
+    color: var(--wp--preset--color--primary);
+    margin-top: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .bharat-tab-panel { padding: 1.5rem; }
+    .bharat-tab-panel__inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .bharat-tab-panel__visual { order: -1; }
+}
+
+@media (max-width: 480px) {
+    .bharat-tab-label { font-size: 0.8125rem; padding: 0.45rem 0.9rem; }
+}
+
+/* ==========================================================================
+   FEATURE 2 & 8: REDESIGNED MODERN STICKY PROMO BAR (STANDARD & DIWALI)
+   ========================================================================== */
+
+:root {
+    --bharat-promo-height: 48px;
+}
+
+#bharat-promo-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99999;
+    background: linear-gradient(90deg, #090d16 0%, #1e1b4b 35%, #0f172a 70%, #172554 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Moving Shimmer Reflection */
+.bharat-promo-bar__shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    transform: skewX(-20deg);
+    animation: bharatPromoShimmer 6s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes bharatPromoShimmer {
+    0% { left: -100%; }
+    30%, 100% { left: 200%; }
+}
+
+.bharat-promo-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 1.25rem;
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Badge (Left) */
+.bharat-promo-bar__badge-wrapper {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.bharat-promo-bar__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(124, 58, 237, 0.22);
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    color: #e9d5ff;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.25);
+}
+
+.bharat-promo-bar__badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #06b6d4;
+    box-shadow: 0 0 8px #06b6d4;
+    animation: bharatPulseDot 1.8s infinite;
+}
+
+@keyframes bharatPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+/* Center Content (Ticker + Timer) */
+.bharat-promo-bar__center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.bharat-promo-bar__ticker-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    min-width: 0;
+    text-align: center;
+}
+
+.bharat-promo-bar__ticker {
+    display: inline-block;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bharat-promo-bar__ticker strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Countdown Timer */
+.bharat-promo-bar__countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    flex-shrink: 0;
+}
+
+.bharat-promo-bar__countdown-label {
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.4px;
+}
+
+.bharat-promo-bar__countdown-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: #f59e0b;
+}
+
+.bharat-promo-bar__countdown-timer .timer-box {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.bharat-promo-bar__countdown-timer .timer-sep {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+}
+
+/* Actions (Right: CTA Button & Dismiss) */
+.bharat-promo-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.bharat-promo-bar__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+}
+
+.bharat-promo-bar__cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.6);
+    background: #ffffff;
+    color: #6d28d9;
+}
+
+.bharat-promo-bar__cta-icon {
+    transition: transform 0.2s ease;
+}
+
+.bharat-promo-bar__cta:hover .bharat-promo-bar__cta-icon {
+    transform: translateX(3px);
+}
+
+/* Modern Dismiss Button */
+.bharat-promo-bar__dismiss {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #cbd5e1;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.bharat-promo-bar__dismiss:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transform: rotate(90deg) scale(1.08);
+}
+
+/* ==========================================================================
+   DIWALI SPECIAL FESTIVE EDITION STYLING FOR PROMO BAR
+   ========================================================================== */
+#bharat-promo-bar.bharat-promo-bar--diwali {
+    background: linear-gradient(90deg, #2a0845 0%, #701a75 25%, #831843 50%, #9a3412 75%, #450a0a 100%);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.4);
+    box-shadow: 0 4px 25px rgba(245, 158, 11, 0.25);
+}
+
+#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__badge {
+    background: rgba(245, 158, 11, 0.25);
+    border-color: rgba(245, 158, 11, 0.6);
+    color: #fef08a;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__badge-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+}
+
+#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    color: #451a03;
+    font-weight: 800;
+    box-shadow: 0 2px 14px rgba(245, 158, 11, 0.5), 0 0 0 1px rgba(254, 240, 138, 0.6);
+}
+
+#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__cta:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.75), 0 0 0 1px #ffffff;
+    background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
+    color: #3f1502;
+}
+
+/* Header offset sync */
+html.bharat-promo-bar-active .wp-site-blocks,
+html.bharat-promo-bar-active body {
+    padding-top: var(--bharat-promo-height, 48px) !important;
+}
+
+/* ==========================================================================
+   INDIAN FESTIVAL DIWALI BASE STYLE: DIPAK, ROCKET, ANAR, CHAKEDI & STAGE
+   ========================================================================== */
+
+/* Fullscreen Firework Canvas Stage — Hidden by default, shown ONLY when Diwali mode is active */
+.bharat-diwali-stage {
+    display: none !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+}
+
+html.bharat-diwali-active .bharat-diwali-stage {
+    display: block !important;
+}
+
+#bharat-diwali-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Overhead Toran & Fairy Lights — Hidden by default, shown ONLY when Diwali mode is active */
+.bharat-diwali-toran {
+    display: none !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    z-index: 99990;
+    pointer-events: none;
+    overflow: hidden;
+    transition: top 0.3s ease;
+}
+
+html.bharat-promo-bar-active .bharat-diwali-toran {
+    top: var(--bharat-promo-height, 48px);
+}
+
+html.bharat-diwali-active .bharat-diwali-toran {
+    display: block !important;
+}
+
+.bharat-diwali-toran__cable {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    border-bottom: 2px dashed rgba(245, 158, 11, 0.65);
+    border-radius: 50% / 12px;
+}
+
+.bharat-diwali-toran__bulbs {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+    position: relative;
+    top: 6px;
+}
+
+.toran-bulb {
+    width: 10px;
+    height: 16px;
+    border-radius: 50% 50% 40% 40%;
+    background: #fbbf24;
+    box-shadow: 0 0 12px #f59e0b, 0 0 20px rgba(245, 158, 11, 0.8);
+    transform-origin: top center;
+    animation: toranBulbSway 3s ease-in-out infinite alternate;
+}
+
+.toran-bulb:nth-child(2n) {
+    background: #ef4444;
+    box-shadow: 0 0 12px #dc2626, 0 0 20px rgba(239, 68, 68, 0.8);
+    animation-duration: 3.5s;
+    animation-delay: -0.5s;
+}
+
+.toran-bulb:nth-child(3n) {
+    background: #10b981;
+    box-shadow: 0 0 12px #059669, 0 0 20px rgba(16, 185, 129, 0.8);
+    animation-duration: 2.8s;
+    animation-delay: -1.2s;
+}
+
+.toran-flower {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f97316 40%, #ea580c 100%);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.7);
+    margin-top: 2px;
+}
+
+@keyframes toranBulbSway {
+    0% { transform: rotate(-8deg); }
+    100% { transform: rotate(8deg); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. DIPAK (Diya / Deepam) with Realistic Flickering Flame
+   ───────────────────────────────────────────────────────────── */
+.bharat-diwali-diya {
+    position: fixed;
+    bottom: 18px;
+    z-index: 9999;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.45));
+}
+
+.bharat-diwali-diya:hover {
+    transform: scale(1.12) translateY(-4px);
+}
+
+.bharat-diwali-diya--left {
+    left: 24px;
+}
+
+.bharat-diwali-diya--right {
+    right: 24px;
+}
+
+.diya-base-svg {
+    display: block;
+    width: 68px;
+    height: 48px;
+}
+
+/* Diya 3-Layer Flame */
+.diya-flame-container {
+    position: absolute;
+    top: -18px;
+    left: 28px;
+    width: 14px;
+    height: 24px;
+    pointer-events: none;
+}
+
+.bharat-diwali-diya--right .diya-flame-container {
+    left: 26px;
+}
+
+/* Outer Aura */
+.diya-flame-aura {
+    position: absolute;
+    top: -10px;
+    left: -14px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.45) 0%, rgba(245, 158, 11, 0.15) 50%, transparent 75%);
+    animation: diyaAuraPulse 2s ease-in-out infinite alternate;
+}
+
+/* Outer Flame */
+.diya-flame-outer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 14px;
+    height: 24px;
+    background: radial-gradient(ellipse at bottom, #f97316 0%, #ef4444 80%, transparent 100%);
+    border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+    box-shadow: 0 0 12px #f97316, 0 0 24px rgba(245, 158, 11, 0.8);
+    animation: diyaFlameFlicker 0.8s ease-in-out infinite alternate;
+}
+
+/* Inner Bright Core */
+.diya-flame-inner {
+    position: absolute;
+    bottom: 2px;
+    left: 3px;
+    width: 8px;
+    height: 14px;
+    background: radial-gradient(ellipse at bottom, #ffffff 10%, #fef08a 60%, #fbbf24 100%);
+    border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+    animation: diyaFlameCore 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes diyaFlameFlicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.08, 1.15) rotate(1deg); }
+    100% { transform: scale(0.95, 0.98) rotate(-1deg); }
+}
+
+@keyframes diyaFlameCore {
+    0% { transform: scale(1) translateY(0); opacity: 0.95; }
+    100% { transform: scale(1.1, 1.12) translateY(-1px); opacity: 1; }
+}
+
+@keyframes diyaAuraPulse {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.25); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. FLOWER POT (Anar / Kothi) Spark Fountain Prop
+   ───────────────────────────────────────────────────────────── */
+.bharat-diwali-prop--anar {
+    position: fixed;
+    bottom: 18px;
+    left: 108px;
+    z-index: 9999;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    filter: drop-shadow(0 6px 14px rgba(245, 158, 11, 0.4));
+}
+
+.bharat-diwali-prop--anar:hover {
+    transform: scale(1.1);
+}
+
+.anar-pot-svg {
+    display: block;
+    width: 44px;
+    height: 48px;
+}
+
+.anar-nozzle-glow {
+    position: absolute;
+    top: -2px;
+    left: 17px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 14px #fbbf24, 0 0 28px #f59e0b;
+    animation: anarNozzlePulse 0.3s infinite alternate;
+}
+
+@keyframes anarNozzlePulse {
+    0% { transform: scale(0.85); opacity: 0.8; }
+    100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. CHAKEDI (Chakri / Ground Spinner) Prop
+   ───────────────────────────────────────────────────────────── */
+.bharat-diwali-prop--chakri {
+    position: fixed;
+    bottom: 18px;
+    right: 108px;
+    z-index: 9999;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    filter: drop-shadow(0 6px 16px rgba(239, 68, 68, 0.45));
+}
+
+.bharat-diwali-prop--chakri:hover {
+    transform: scale(1.12);
+}
+
+.chakri-disc-svg {
+    display: block;
+    width: 46px;
+    height: 46px;
+    transform-origin: center center;
+    animation: chakriSpin 0.35s linear infinite;
+}
+
+.bharat-diwali-prop--chakri.chakri-turbo .chakri-disc-svg {
+    animation-duration: 0.12s;
+}
+
+@keyframes chakriSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.chakri-ground-aura {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, rgba(239, 68, 68, 0.2) 50%, transparent 75%);
+    pointer-events: none;
+    animation: chakriAuraPulse 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes chakriAuraPulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. FLOATING DIWALI CONTROLLER & LANDING PAGE TOGGLE
+   ───────────────────────────────────────────────────────────── */
+.bharat-diwali-floating-widget {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 7px 16px;
+    border-radius: 9999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(245, 158, 11, 0.25);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    user-select: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bharat-diwali-floating-widget:hover {
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(245, 158, 11, 0.4);
+}
+
+.bharat-diwali-widget-icon {
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    filter: drop-shadow(0 0 6px #f59e0b);
+}
+
+.bharat-diwali-widget-title {
+    color: #fef08a;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* Toggle Switch */
+.bharat-diwali-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.bharat-diwali-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.bharat-diwali-switch__slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #475569;
+    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bharat-diwali-switch__slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 2px;
+    background-color: #ffffff;
+    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bharat-diwali-switch input:checked + .bharat-diwali-switch__slider {
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+.bharat-diwali-switch input:checked + .bharat-diwali-switch__slider:before {
+    transform: translateX(20px);
+}
+
+/* Rocket Launch Quick Button */
+.bharat-diwali-btn-rocket {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.bharat-diwali-btn-rocket:hover {
+    background: rgba(245, 158, 11, 0.3);
+    border-color: rgba(245, 158, 11, 0.6);
+    transform: translateY(-1px);
+    color: #fef08a;
+}
+
+/* Sound Toggle */
+.bharat-diwali-btn-sound {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.2s ease;
+}
+
+.bharat-diwali-btn-sound:hover {
+    color: #ffffff;
+}
+
+/* Celebratory Toast */
+.bharat-diwali-toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #78350f, #451a03);
+    border: 1px solid rgba(245, 158, 11, 0.6);
+    color: #fef08a;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(245, 158, 11, 0.3);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100001;
+    text-align: center;
+}
+
+.bharat-diwali-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .bharat-promo-bar__countdown {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .bharat-promo-bar__inner {
+        padding: 0.45rem 1rem;
+        gap: 0.5rem;
+    }
+    .bharat-promo-bar__badge {
+        font-size: 0.7rem;
+        padding: 2px 7px;
+    }
+    .bharat-promo-bar__ticker {
+        font-size: 0.8125rem;
+    }
+    .bharat-promo-bar__cta {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+    .bharat-diwali-prop--anar {
+        left: 80px;
+        transform: scale(0.85);
+    }
+    .bharat-diwali-prop--chakri {
+        right: 80px;
+        transform: scale(0.85);
+    }
+    .bharat-diwali-diya--left {
+        left: 12px;
+        transform: scale(0.85);
+    }
+    .bharat-diwali-diya--right {
+        right: 12px;
+        transform: scale(0.85);
+    }
+    .bharat-diwali-floating-widget {
+        bottom: 12px;
+        padding: 6px 12px;
+        gap: 8px;
+    }
+    .bharat-diwali-btn-rocket {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .bharat-promo-bar__badge-wrapper {
+        display: none;
+    }
+    .bharat-promo-bar__ticker-wrap {
+        font-size: 0.78rem;
+    }
+    .bharat-diwali-prop--anar,
+    .bharat-diwali-prop--chakri {
+        display: none; /* Keep clean on small mobile, Diyas & Rockets continue */
+    }
+}
+
+

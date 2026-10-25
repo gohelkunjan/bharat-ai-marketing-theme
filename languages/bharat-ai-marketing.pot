@@ -1,0 +1,91 @@
+# Copyright (C) 2026 gohelkunjan
+# This file is distributed under the same license as the Bharat AI Marketing package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bharat AI Marketing 2.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/bharat-ai-marketing\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-18T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: Bharat AI Marketing Theme\n"
+"X-Domain: bharat-ai-marketing\n"
+
+#: functions.php
+msgid "Primary Menu"
+msgstr ""
+
+#: functions.php
+msgid "Bharat AI"
+msgstr ""
+
+#: functions.php
+msgid "Bharat Outline"
+msgstr ""
+
+#: functions.php
+msgid "Bharat AI Theme Dashboard"
+msgstr ""
+
+#: functions.php
+msgid "Bharat AI Theme"
+msgstr ""
+
+#: functions.php
+msgid "Scroll to top"
+msgstr ""
+
+#: functions.php
+msgid "Promotional offer"
+msgstr ""
+
+#: functions.php
+msgid "Limited Offer"
+msgstr ""
+
+#: functions.php
+msgid "7-Day Money-Back Guarantee"
+msgstr ""
+
+#: functions.php
+msgid "Get Pro Addon \u2192"
+msgstr ""
+
+#: functions.php
+msgid "Dismiss offer"
+msgstr ""
+
+#: functions.php
+msgid "Getting Started Checklist"
+msgstr ""
+
+#: functions.php
+msgid "%1$d of %2$d complete"
+msgstr ""
+
+#: functions.php
+msgid "Theme Activated"
+msgstr ""
+
+#: functions.php
+msgid "Upload Your Logo"
+msgstr ""
+
+#: functions.php
+msgid "Explore the Site Editor"
+msgstr ""
+
+#: functions.php
+msgid "Add a Block Pattern to a Page"
+msgstr ""
+
+#: functions.php
+msgid "Upgrade to Pro Addon"
+msgstr ""
+
+#: functions.php
+msgid "%1$d of %2$d complete"
+msgstr ""
