@@ -3,10 +3,24 @@
 Thumbs.db
 desktop.ini
 
-# IDE & local agent config
+# IDE & local agent configs
 .gemini/
 .vscode/
 .idea/
+
+# Agent frameworks & internal workflows
+.agent/
+.agents/
+.gsd/
+scripts/
+adapters/
+GSD-STYLE.md
+PROJECT_RULES.md
+model_capabilities.yaml
+VERSION
+
+# Theme build zips
+*.zip
 
 # Logs
 *.log
