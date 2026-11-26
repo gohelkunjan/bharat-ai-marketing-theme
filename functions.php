@@ -213,28 +213,6 @@ if ( ! function_exists( 'bharat_ai_styles' ) ) :
 			true
 		);
 
-		$diwali_enabled = (bool) get_option( 'bharat_ai_diwali_mode_enabled', 1 );
-		if ( $diwali_enabled ) {
-			wp_register_script(
-				'bharat-ai-marketing-diwali',
-				get_template_directory_uri() . '/assets/js/diwali-festive.js',
-				array(),
-				$version_string,
-				true
-			);
-
-			wp_localize_script(
-				'bharat-ai-marketing-diwali',
-				'bharatDiwaliConfig',
-				array(
-					'enabled'     => true,
-					'isFrontPage' => (bool) ( is_front_page() || is_home() ),
-				)
-			);
-
-			wp_enqueue_script( 'bharat-ai-marketing-diwali' );
-		}
-
 		wp_enqueue_style( 'bharat-ai-marketing-style' );
 		wp_enqueue_script( 'bharat-ai-marketing-scroll-top' );
 	}
@@ -379,48 +357,8 @@ function bharat_ai_save_promo_toggle_ajax() {
 }
 add_action( 'wp_ajax_bharat_ai_save_promo_toggle', 'bharat_ai_save_promo_toggle_ajax' );
 
-/**
- * Save handler: Diwali Festive Mode toggle.
- * Triggered by admin-post action bharat_ai_save_diwali_toggle.
- */
-function bharat_ai_save_diwali_toggle() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Unauthorised.', 'bharat-ai-marketing' ) );
-	}
-	check_admin_referer( 'bharat_ai_diwali_toggle_nonce', 'bharat_ai_diwali_nonce' );
-	$enabled = ( ! empty( $_POST['bharat_ai_diwali_mode_enabled'] ) && '1' === (string) $_POST['bharat_ai_diwali_mode_enabled'] ) ? 1 : 0;
-	update_option( 'bharat_ai_diwali_mode_enabled', $enabled );
-	wp_safe_redirect(
-		add_query_arg(
-			array( 'page' => 'bharat-ai-theme-dashboard', 'diwali_saved' => '1' ),
-			admin_url( 'themes.php' )
-		)
-	);
-	exit;
-}
-add_action( 'admin_post_bharat_ai_save_diwali_toggle', 'bharat_ai_save_diwali_toggle' );
-
-/**
- * AJAX Save handler: Diwali Festive Mode toggle.
- * Hooked to wp_ajax_bharat_ai_save_diwali_toggle.
- */
-function bharat_ai_save_diwali_toggle_ajax() {
-	check_ajax_referer( 'bharat_ai_diwali_toggle_nonce', 'bharat_ai_diwali_nonce' );
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( 'Unauthorised.', 'bharat-ai-marketing' ) ) );
-	}
-	$enabled = ( ! empty( $_POST['bharat_ai_diwali_mode_enabled'] ) && '1' === (string) $_POST['bharat_ai_diwali_mode_enabled'] ) ? 1 : 0;
-	update_option( 'bharat_ai_diwali_mode_enabled', $enabled );
-	wp_send_json_success( array(
-		'message' => $enabled ? __( 'Diwali Festival Mode enabled.', 'bharat-ai-marketing' ) : __( 'Diwali Festival Mode disabled.', 'bharat-ai-marketing' ),
-		'enabled' => $enabled
-	) );
-}
-add_action( 'wp_ajax_bharat_ai_save_diwali_toggle', 'bharat_ai_save_diwali_toggle_ajax' );
-
 function bharat_ai_theme_promo_page_html() {
-	$promo_enabled  = (bool) get_option( 'bharat_ai_promo_bar_enabled', 1 );
-	$diwali_enabled = (bool) get_option( 'bharat_ai_diwali_mode_enabled', 1 );
+	$promo_enabled = (bool) get_option( 'bharat_ai_promo_bar_enabled', 1 );
 	?>
 	<div class="wrap" style="max-width: 100%; padding-right: 20px; box-sizing: border-box; margin-top: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
 
@@ -477,66 +415,6 @@ function bharat_ai_theme_promo_page_html() {
 							</div>
 						</div>
 						<span id="bharat-toggle-status-label" style="font-size:0.875rem;font-weight:700;color:<?php echo $promo_enabled ? '#7c3aed' : '#94a3b8'; ?>;min-width:28px;"><?php echo $promo_enabled ? 'ON' : 'OFF'; ?></span>
-					</label>
-				</form>
-			</div>
-
-			<!-- 2. Indian Festival Diwali Mode Toggle Card -->
-			<div style="background:#fff;padding:18px 24px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;">
-				<div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1;">
-					<div id="bharat-diwali-icon-bg" style="width:44px;height:44px;background:<?php echo $diwali_enabled ? 'linear-gradient(135deg,#f59e0b,#ea580c)' : '#f1f5f9'; ?>;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.3s;font-size:22px;">
-						🪔
-					</div>
-					<div style="min-width:0;flex:1;">
-						<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-							<span style="font-size:0.95rem;font-weight:700;color:#0f172a;">Indian Festival Diwali Mode</span>
-							<span style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#b45309;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:9999px;">Festive Edition</span>
-						</div>
-						<div id="bharat-diwali-status-desc" style="font-size:0.8125rem;color:#64748b;margin-top:3px;line-height:1.4;">
-							<?php if ( $diwali_enabled ) : ?>
-								<span style="color:#10b981;">●</span> <strong>Active</strong> — Diyas, fire rockets, flower pots, and ground spinner fireworks are visible.
-							<?php else : ?>
-								<span style="color:#ef4444;">●</span> <strong>Inactive</strong> — Standard theme view
-							<?php endif; ?>
-						</div>
-						<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-							<span style="font-size:0.7rem;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;padding:2px 6px;border-radius:4px;">🪔 Dipak (Diyas)</span>
-							<span style="font-size:0.7rem;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;padding:2px 6px;border-radius:4px;">🚀 Fire Rockets</span>
-							<span style="font-size:0.7rem;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;padding:2px 6px;border-radius:4px;">🎆 Flower Pot (Anar)</span>
-							<span style="font-size:0.7rem;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;padding:2px 6px;border-radius:4px;">🌀 Chakedi (Chakri)</span>
-						</div>
-					</div>
-				</div>
-				<form id="bharat-diwali-toggle-form" method="post" style="display:flex;align-items:center;gap:12px;flex-shrink:0;margin:0;">
-					<?php wp_nonce_field( 'bharat_ai_diwali_toggle_nonce', 'bharat_ai_diwali_nonce' ); ?>
-					<label for="bharat-diwali-toggle" style="display:flex;align-items:center;gap:10px;cursor:pointer;margin:0;">
-						<div style="position:relative;width:52px;height:28px;">
-							<input
-								type="checkbox"
-								id="bharat-diwali-toggle"
-								name="bharat_ai_diwali_mode_enabled"
-								value="1"
-								<?php checked( $diwali_enabled, true ); ?>
-								style="opacity:0;width:0;height:0;position:absolute;"
-								onchange="bharatToggleDiwaliMode(this)"
-							/>
-							<div id="bharat-diwali-toggle-track" style="
-								width:52px;height:28px;border-radius:9999px;
-								background:<?php echo $diwali_enabled ? 'linear-gradient(90deg,#f59e0b,#ea580c)' : '#cbd5e1'; ?>;
-								position:relative;cursor:pointer;
-								box-shadow:<?php echo $diwali_enabled ? '0 0 0 3px rgba(245,158,11,0.2)' : 'none'; ?>;
-								transition:background 0.25s ease,box-shadow 0.25s ease;
-							">
-								<div id="bharat-diwali-toggle-knob" style="
-									position:absolute;top:3px;
-									left:<?php echo $diwali_enabled ? '27px' : '3px'; ?>;
-									width:22px;height:22px;border-radius:50%;
-									background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.2);
-									transition:left 0.25s ease;
-								"></div>
-							</div>
-						</div>
-						<span id="bharat-diwali-toggle-status-label" style="font-size:0.875rem;font-weight:700;color:<?php echo $diwali_enabled ? '#ea580c' : '#94a3b8'; ?>;min-width:28px;"><?php echo $diwali_enabled ? 'ON' : 'OFF'; ?></span>
 					</label>
 				</form>
 			</div>
@@ -613,67 +491,45 @@ function bharat_ai_theme_promo_page_html() {
 				})
 				.catch(err => console.error('AJAX Error:', err));
 		}
-
-		function bharatToggleDiwaliMode(checkbox) {
-			const isChecked = checkbox.checked;
-			const form = checkbox.form;
-			const toggleTrack = document.getElementById('bharat-diwali-toggle-track');
-			const toggleKnob = document.getElementById('bharat-diwali-toggle-knob');
-			const toggleLabel = document.getElementById('bharat-diwali-toggle-status-label');
-			const toggleIconBg = document.getElementById('bharat-diwali-icon-bg');
-			const statusDesc = document.getElementById('bharat-diwali-status-desc');
-
-			if (isChecked) {
-				toggleTrack.style.background = 'linear-gradient(90deg,#f59e0b,#ea580c)';
-				toggleTrack.style.boxShadow = '0 0 0 3px rgba(245,158,11,0.2)';
-				toggleKnob.style.left = '27px';
-				toggleLabel.textContent = 'ON';
-				toggleLabel.style.color = '#ea580c';
-				if (toggleIconBg) toggleIconBg.style.background = 'linear-gradient(135deg,#f59e0b,#ea580c)';
-				if (statusDesc) statusDesc.innerHTML = '<span style="color:#10b981;">●</span> <strong>Active</strong> — Diyas, fire rockets, flower pots, and ground spinner fireworks are visible.';
-			} else {
-				toggleTrack.style.background = '#cbd5e1';
-				toggleTrack.style.boxShadow = 'none';
-				toggleKnob.style.left = '3px';
-				toggleLabel.textContent = 'OFF';
-				toggleLabel.style.color = '#94a3b8';
-				if (toggleIconBg) toggleIconBg.style.background = '#f1f5f9';
-				if (statusDesc) statusDesc.innerHTML = '<span style="color:#ef4444;">●</span> <strong>Inactive</strong> — Standard theme view';
-			}
-
-			// Also sync localStorage so preview matches immediately
-			localStorage.setItem('bharat_diwali_mode', isChecked ? '1' : '0');
-
-			const formData = new FormData();
-			formData.append('action', 'bharat_ai_save_diwali_toggle');
-			formData.append('bharat_ai_diwali_nonce', form.querySelector('[name="bharat_ai_diwali_nonce"]').value);
-			formData.append('bharat_ai_diwali_mode_enabled', isChecked ? '1' : '0');
-
-			fetch(ajaxurl, { method: 'POST', body: formData })
-				.then(r => r.json())
-				.then(data => {
-					if (data.success) {
-						bharatShowNotice(data.data.message, true);
-					} else {
-						alert(data.data.message || 'Error saving settings.');
-					}
-				})
-				.catch(err => console.error('AJAX Error:', err));
-		}
 		</script>
 
+		<?php $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' ); ?>
 		<!-- Header Banner -->
-		<div style="background: linear-gradient(135deg, #1e0b36 0%, #050b1a 100%); padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); color: #fff; position: relative; overflow: hidden; margin-bottom: 30px;">
-			<div style="position: relative; z-index: 2;">
-				<span style="background: rgba(0, 242, 255, 0.1); border: 1px solid rgba(0, 242, 255, 0.3); color: #00f0ff; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Active Installation: v<?php echo esc_html( wp_get_theme()->get( 'Version' ) ); ?></span>
-				<h1 style="color: #fff; font-size: 2.5rem; margin: 15px 0 10px 0; font-weight: 800; letter-spacing: -0.5px;">Welcome to Bharat AI Marketing!</h1>
-				<p style="font-size: 1.15rem; color: #a2b4cc; line-height: 1.6; max-width: 100%; margin: 0 0 20px 0;">
-					Thank you for using Bharat AI Marketing! You are part of our growing community of 100+ active installs. Ready to take your site aesthetics and conversions to the next level?
-				</p>
-				<a href="https://wordpress.org/themes/bharat-ai-marketing/" target="_blank" class="button button-primary" style="background: #00f2ff; border-color: #00f2ff; color: #050B14; font-weight: 700; padding: 6px 20px; font-size: 0.95rem; height: auto; border-radius: 6px; box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3); text-shadow: none;">Leave a Review ★★★★★</a>
+		<div style="background: linear-gradient(135deg, #1e0b36 0%, #050b1a 60%, #07140f 100%); padding: 36px 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); color: #fff; position: relative; overflow: hidden; margin-bottom: 30px; border: 1px solid rgba(251, 191, 36, 0.25);">
+			<div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+				<div style="flex: 1 1 480px;">
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+						<span style="background: rgba(0, 242, 255, 0.1); border: 1px solid rgba(0, 242, 255, 0.3); color: #00f0ff; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Active Installation: v<?php echo esc_html( wp_get_theme()->get( 'Version' ) ); ?></span>
+						<span style="background: linear-gradient(90deg, rgba(225, 29, 72, 0.28), rgba(251, 191, 36, 0.22)); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.3px;">🎄 NEW IN PRO: Christmas 2026 Style</span>
+					</div>
+					<h1 style="color: #fff; font-size: 2.5rem; margin: 15px 0 10px 0; font-weight: 800; letter-spacing: -0.5px;">Welcome to Bharat AI Marketing!</h1>
+					<p style="font-size: 1.1rem; color: #cbd5e1; line-height: 1.6; max-width: 720px; margin: 0 0 22px 0;">
+						Thank you for using Bharat AI Marketing! You are part of our growing community of 100+ active installs. Unlock the <strong style="color: #fde68a;">Christmas 2026</strong> skin, 9 global style variations, and high-conversion Pro blocks.
+					</p>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+						<a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" rel="noopener noreferrer" onclick="if(window.bharatFSHandler){event.preventDefault();window.bharatFSHandler.open();}" class="button button-primary" style="background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); border-color: #fbbf24; color: #fff; font-weight: 700; padding: 8px 22px; font-size: 0.95rem; height: auto; border-radius: 6px; box-shadow: 0 4px 18px rgba(225, 29, 72, 0.45); text-shadow: none;">🎄 Get Pro Addon (Christmas 2026)</a>
+						<a href="https://wordpress.org/themes/bharat-ai-marketing/" target="_blank" rel="noopener noreferrer" class="button button-primary" style="background: #00f2ff; border-color: #00f2ff; color: #050B14; font-weight: 700; padding: 8px 20px; font-size: 0.95rem; height: auto; border-radius: 6px; box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3); text-shadow: none;">Leave a Review ★★★★★</a>
+					</div>
+				</div>
+				<div style="flex: 0 1 300px; background: rgba(7, 20, 15, 0.85); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 12px; padding: 18px 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
+					<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+						<span style="font-size: 0.85rem; font-weight: 800; color: #fde68a;">🎄 Christmas 2026 Skin</span>
+						<span style="background: #e11d48; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; text-transform: uppercase;">Pro</span>
+					</div>
+					<p style="margin: 0 0 12px 0; font-size: 0.82rem; color: #a7c4b5; line-height: 1.45;">
+						Midnight Evergreen, Holly Crimson &amp; Starlight Gold palette with festive glow accents.
+					</p>
+					<div style="display: flex; align-items: center; gap: 8px;">
+						<span title="Midnight Evergreen #07140F" style="width: 24px; height: 24px; border-radius: 50%; background: #07140F; border: 2px solid #a7c4b5;"></span>
+						<span title="Deep Pine #0E231B" style="width: 24px; height: 24px; border-radius: 50%; background: #0E231B; border: 2px solid #a7c4b5;"></span>
+						<span title="Holly Crimson #E11D48" style="width: 24px; height: 24px; border-radius: 50%; background: #E11D48; border: 2px solid #fff;"></span>
+						<span title="Starlight Gold #FBBF24" style="width: 24px; height: 24px; border-radius: 50%; background: #FBBF24; border: 2px solid #fff;"></span>
+						<span title="Mistletoe Green #22C55E" style="width: 24px; height: 24px; border-radius: 50%; background: #22C55E; border: 2px solid #fff;"></span>
+					</div>
+				</div>
 			</div>
 			<!-- Design backdrop glows -->
-			<div style="position: absolute; right: -50px; top: -50px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
+			<div style="position: absolute; right: -50px; top: -50px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(225, 29, 72, 0.2) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
 		</div>
 
 		<!-- Pro Features Grid -->
@@ -685,9 +541,9 @@ function bharat_ai_theme_promo_page_html() {
 				<div style="border: 1px solid #f1f5f9; border-radius: 8px; padding: 20px; background: #fafbfe; display: flex; flex-direction: column; justify-content: space-between;">
 					<div>
 						<span style="font-size: 1.5rem; display: block; margin-bottom: 10px;">🎨</span>
-						<strong style="color: #0f172a; font-size: 1.05rem; display: block; margin-bottom: 5px;">8 Premium Global Style Variations</strong>
+						<strong style="color: #0f172a; font-size: 1.05rem; display: block; margin-bottom: 5px;">9 Premium Global Style Variations</strong>
 						<span style="color: #475569; font-size: 0.9rem; line-height: 1.5; display: block;">
-							Instantly transform your entire site skin with custom presets: Luxury Obsidian Gold, Midnight Emerald, Neon Cyberpunk, Slate Tech, Royal Amethyst, Electric Amber, and a pristine Light Mode.
+							Instantly transform your entire site skin with custom presets: <strong style="color: #be123c;">Christmas 2026 (New!)</strong>, Luxury Obsidian Gold, Midnight Emerald, Neon Cyberpunk, Slate Tech, Royal Amethyst, Electric Amber, and a pristine Light Mode.
 						</span>
 					</div>
 					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/style_variations_preview.png?v=2.0.0' ); ?>" style="width: 100%; border-radius: 6px; margin-top: 15px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,0.05);" alt="Global Style Variations Preview" />
@@ -780,17 +636,32 @@ function bharat_ai_theme_promo_page_html() {
 					</div>
 					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/festive_flash_sale_preview.png?v=2.0.0' ); ?>" style="width: 100%; border-radius: 6px; margin-top: 15px; border: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,0.05);" alt="<?php esc_attr_e( 'Festive Seasonal Flash Sale Hero Preview', 'bharat-ai-marketing' ); ?>" />
 				</div>
-			</div>
 
-			<div style="margin-top: 30px; margin-bottom: 25px; border-top: 1px solid #f1f5f9; padding-top: 25px; text-align: center;">
-				<!-- Mega Freedom Sale Image Banner -->
-				<?php /* $promo_link = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' ); ?>
-				
-				<a href="<?php echo esc_url( $promo_link ); ?>" target="_blank" style="display: block; max-width: 850px; margin: 0 auto 25px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.12); transition: transform 0.2s ease, box-shadow 0.2s ease;" onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 15px 35px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.12)';">
-					<!-- Note: Upload your beautiful Independence Day graphic to the assets/images/ folder and name it '15-august-sale.jpg' -->
-					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/15-august-sale.jpg' ); ?>" alt="15 August Independence Day Sale" style="width: 100%; height: auto; display: block; object-fit: cover;" />
-				</a>
-				<?php */ ?>
+				<!-- Highlighted New Style Card: Christmas 2026 (Full-Width Spotlight) -->
+				<div style="grid-column: 1 / -1; border: 2px solid #e11d48; border-radius: 10px; padding: 22px 26px; background: linear-gradient(135deg, #07140f 0%, #0e231b 65%, #1f0a13 100%); color: #f8fafc; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; box-shadow: 0 10px 25px rgba(225, 29, 72, 0.16);">
+					<div style="flex: 1 1 380px;">
+						<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+							<span style="font-size: 1.4rem;">🎄</span>
+							<span style="background: linear-gradient(90deg, #e11d48, #fbbf24); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.5px;">New Style 2026</span>
+						</div>
+						<strong style="color: #fde68a; font-size: 1.15rem; display: block; margin-bottom: 6px;"><?php esc_html_e( 'Christmas 2026 Global Skin', 'bharat-ai-marketing' ); ?></strong>
+						<span style="color: #a7c4b5; font-size: 0.92rem; line-height: 1.5; display: block;">
+							<?php esc_html_e( 'Launch a holiday-ready site in 1 click with Midnight Evergreen, Holly Crimson, Starlight Gold & Mistletoe Green accents.', 'bharat-ai-marketing' ); ?>
+						</span>
+					</div>
+					<div style="flex: 0 1 320px; background: rgba(255,255,255,0.04); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 8px; padding: 14px 16px;">
+						<div style="display: flex; gap: 8px; margin-bottom: 12px;">
+							<span style="flex:1; height: 22px; border-radius: 4px; background: #07140F; border: 1px solid #a7c4b5;"></span>
+							<span style="flex:1; height: 22px; border-radius: 4px; background: #0E231B; border: 1px solid #a7c4b5;"></span>
+							<span style="flex:1; height: 22px; border-radius: 4px; background: #E11D48;"></span>
+							<span style="flex:1; height: 22px; border-radius: 4px; background: #FBBF24;"></span>
+							<span style="flex:1; height: 22px; border-radius: 4px; background: #22C55E;"></span>
+						</div>
+						<a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" rel="noopener noreferrer" onclick="if(window.bharatFSHandler){event.preventDefault();window.bharatFSHandler.open();}" style="display: block; text-align: center; background: #e11d48; color: #fff; font-weight: 700; font-size: 0.85rem; padding: 9px 14px; border-radius: 6px; text-decoration: none;">
+							<?php esc_html_e( 'Unlock Christmas 2026 in Pro →', 'bharat-ai-marketing' ); ?>
+						</a>
+					</div>
+				</div>
 			</div>
 		</div>
 
@@ -952,7 +823,7 @@ function bharat_ai_show_promo_notice() {
 // add_action( 'admin_notices', 'bharat_ai_show_promo_notice' );
 
 /**
- * Redesigned Sticky Top Promo Bar (Standard & Diwali Editions).
+ * Redesigned Sticky Top Promo Bar.
  * Shown above the header on the frontend.
  * Dismissed via JS localStorage; hidden when Pro is active.
  */
@@ -964,10 +835,9 @@ function bharat_ai_sticky_promo_bar() {
     if ( ! get_option( 'bharat_ai_promo_bar_enabled', 1 ) ) {
         return;
     }
-    $checkout_url   = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' );
-    $diwali_enabled = (bool) get_option( 'bharat_ai_diwali_mode_enabled', 1 );
+    $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' );
     ?>
-    <div id="bharat-promo-bar" class="<?php echo $diwali_enabled ? 'bharat-promo-bar--diwali' : ''; ?>" role="banner" aria-label="<?php esc_attr_e( 'Promotional offer', 'bharat-ai-marketing' ); ?>" style="display:none;">
+    <div id="bharat-promo-bar" role="banner" aria-label="<?php esc_attr_e( 'Promotional offer', 'bharat-ai-marketing' ); ?>" style="display:none;">
         <!-- Moving Shimmer Beam -->
         <div class="bharat-promo-bar__shimmer" aria-hidden="true"></div>
 
@@ -976,7 +846,7 @@ function bharat_ai_sticky_promo_bar() {
             <div class="bharat-promo-bar__badge-wrapper">
                 <span class="bharat-promo-bar__badge">
                     <span class="bharat-promo-bar__badge-dot"></span>
-                    <span class="bharat-promo-bar__badge-text"><?php echo $diwali_enabled ? '🪔 DIWALI SPECIAL' : '⚡ LIMITED OFFER'; ?></span>
+                    <span class="bharat-promo-bar__badge-text">⚡ LIMITED OFFER</span>
                 </span>
             </div>
 
@@ -984,11 +854,7 @@ function bharat_ai_sticky_promo_bar() {
             <div class="bharat-promo-bar__center">
                 <div class="bharat-promo-bar__ticker-wrap">
                     <span id="bharat-promo-ticker" class="bharat-promo-bar__ticker">
-                        <?php if ( $diwali_enabled ) : ?>
-                            🪔 <strong>Happy Diwali Sale:</strong> Flat 50% OFF Pro Addon — Light Up Your Business!
-                        <?php else : ?>
-                            🎉 <strong>7-Day Money-Back Guarantee</strong> — 100% Risk-Free Trial
-                        <?php endif; ?>
+                        🎉 <strong>7-Day Money-Back Guarantee</strong> — 100% Risk-Free Trial
                     </span>
                 </div>
 
@@ -1005,7 +871,7 @@ function bharat_ai_sticky_promo_bar() {
             <!-- Right: High-Converting CTA & Accessible Dismiss Button -->
             <div class="bharat-promo-bar__actions">
                 <a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" rel="noopener noreferrer" class="bharat-promo-bar__cta">
-                    <span class="bharat-promo-bar__cta-text"><?php echo $diwali_enabled ? esc_html__( 'Claim Diwali Deal', 'bharat-ai-marketing' ) : esc_html__( 'Get Pro Addon', 'bharat-ai-marketing' ); ?></span>
+                    <span class="bharat-promo-bar__cta-text"><?php esc_html_e( 'Get Pro Addon', 'bharat-ai-marketing' ); ?></span>
                     <svg class="bharat-promo-bar__cta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -1080,13 +946,6 @@ function bharat_ai_sticky_promo_bar() {
         // Dynamic ticker animation with sliding messages
         var ticker = document.getElementById('bharat-promo-ticker');
         if (ticker) {
-            var isDiwali = bar.classList.contains('bharat-promo-bar--diwali') || document.documentElement.classList.contains('bharat-diwali-active');
-            var diwaliMessages = [
-                "🪔 <strong>Happy Diwali!</strong> Flat 50% OFF Pro Addon — Light Up Your Business! ✨",
-                "🎉 <strong>Festive Guarantee:</strong> 7-Day 100% Money-Back Guarantee, Risk Free!",
-                "⭐⭐⭐⭐⭐ <strong>Trusted by 250+ Agencies:</strong> Supercharge conversions today!",
-                "🔥 <strong>Dhamaka Deal:</strong> Only 5 Discount Slots Left at this price!"
-            ];
             var standardMessages = [
                 "🎉 <strong>7-Day Money-Back Guarantee</strong> — 100% Risk Free Trial!",
                 "⭐⭐⭐⭐⭐ <strong>Trusted by 200+ Websites:</strong> Boost marketing ROI by 300%!",
@@ -1094,7 +953,7 @@ function bharat_ai_sticky_promo_bar() {
                 "🚀 <strong>Supercharge Your Site:</strong> AI live chat, ROI sliders & style variations!"
             ];
             var cities = ["Mumbai, India", "New York, USA", "London, UK", "New Delhi, India", "Tokyo, Japan", "Bengaluru, India", "Sydney, Australia", "Toronto, Canada", "Dubai, UAE", "Singapore", "Berlin, Germany", "Paris, France"];
-            var pool = isDiwali ? diwaliMessages : standardMessages;
+            var pool = standardMessages;
             var index = 0;
 
             setInterval(function() {
@@ -1121,179 +980,6 @@ function bharat_ai_sticky_promo_bar() {
     <?php
 }
 add_action( 'wp_body_open', 'bharat_ai_sticky_promo_bar' );
-
-/**
- * Indian Festival Diwali Base Style: Stage, Dipak, Rockets, Flower Pot, Chakedi & Floating Toggle
- * Rendered on the frontend to celebrate the Festival of Lights.
- */
-function bharat_ai_diwali_festival_frontend() {
-    $diwali_enabled = (bool) get_option( 'bharat_ai_diwali_mode_enabled', 1 );
-    if ( ! $diwali_enabled ) {
-        return;
-    }
-    ?>
-    <!-- ── Overhead Toran & Fairy Lights (Diwali) ── -->
-    <div class="bharat-diwali-toran" aria-hidden="true">
-        <div class="bharat-diwali-toran__cable"></div>
-        <div class="bharat-diwali-toran__bulbs">
-            <div class="toran-bulb"></div>
-            <div class="toran-flower"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-flower"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-flower"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-flower"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-flower"></div>
-            <div class="toran-bulb"></div>
-            <div class="toran-flower"></div>
-            <div class="toran-bulb"></div>
-        </div>
-    </div>
-
-    <!-- ── Fullscreen Firework & Celebration Stage ── -->
-    <div id="bharat-diwali-stage" class="bharat-diwali-stage" aria-hidden="true" style="<?php echo $diwali_enabled ? 'display:block;' : 'display:none;'; ?>">
-        <!-- High-Performance 60fps Firework & Spark Canvas -->
-        <canvas id="bharat-diwali-canvas"></canvas>
-
-        <!-- 1. Left Dipak (Diya / Deepam) -->
-        <div class="bharat-diwali-diya bharat-diwali-diya--left" title="<?php esc_attr_e( 'Click Diya for Diwali Blessings! 🪔', 'bharat-ai-marketing' ); ?>">
-            <div class="diya-flame-container">
-                <div class="diya-flame-aura"></div>
-                <div class="diya-flame-outer"></div>
-                <div class="diya-flame-inner"></div>
-            </div>
-            <!-- Terracotta Clay Diya with Gold Rim -->
-            <svg class="diya-base-svg" viewBox="0 0 100 70" fill="none">
-                <defs>
-                    <linearGradient id="diyaClayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#d97706"/>
-                        <stop offset="45%" stop-color="#b45309"/>
-                        <stop offset="100%" stop-color="#78350f"/>
-                    </linearGradient>
-                    <linearGradient id="diyaGoldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#fbbf24"/>
-                        <stop offset="50%" stop-color="#fef08a"/>
-                        <stop offset="100%" stop-color="#f59e0b"/>
-                    </linearGradient>
-                </defs>
-                <!-- Base Shadow Platter -->
-                <ellipse cx="50" cy="62" rx="42" ry="6" fill="#000" opacity="0.3"/>
-                <!-- Brass/Clay Saucer -->
-                <path d="M12 56 Q50 66 88 56 Q50 50 12 56 Z" fill="url(#diyaGoldTrim)"/>
-                <!-- Diya Bowl Body -->
-                <path d="M18 42 C18 60 82 60 82 42 C74 45 60 48 50 48 C40 48 26 45 18 42 Z" fill="url(#diyaClayGrad)"/>
-                <!-- Diya Lip & Spout -->
-                <path d="M18 42 C28 36 72 36 82 42 C72 45 28 45 18 42 Z" fill="#92400e" stroke="url(#diyaGoldTrim)" stroke-width="2"/>
-                <!-- Oil Reservoir Glow -->
-                <ellipse cx="50" cy="41" rx="24" ry="4" fill="#fbbf24" opacity="0.85"/>
-                <!-- Cotton Wick -->
-                <path d="M48 40 Q49 32 50 25" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 2. Right Dipak (Diya / Deepam) -->
-        <div class="bharat-diwali-diya bharat-diwali-diya--right" title="<?php esc_attr_e( 'Click Diya for Diwali Blessings! 🪔', 'bharat-ai-marketing' ); ?>">
-            <div class="diya-flame-container">
-                <div class="diya-flame-aura"></div>
-                <div class="diya-flame-outer"></div>
-                <div class="diya-flame-inner"></div>
-            </div>
-            <!-- Terracotta Clay Diya with Gold Rim -->
-            <svg class="diya-base-svg" viewBox="0 0 100 70" fill="none">
-                <ellipse cx="50" cy="62" rx="42" ry="6" fill="#000" opacity="0.3"/>
-                <path d="M12 56 Q50 66 88 56 Q50 50 12 56 Z" fill="url(#diyaGoldTrim)"/>
-                <path d="M18 42 C18 60 82 60 82 42 C74 45 60 48 50 48 C40 48 26 45 18 42 Z" fill="url(#diyaClayGrad)"/>
-                <path d="M18 42 C28 36 72 36 82 42 C72 45 28 45 18 42 Z" fill="#92400e" stroke="url(#diyaGoldTrim)" stroke-width="2"/>
-                <ellipse cx="50" cy="41" rx="24" ry="4" fill="#fbbf24" opacity="0.85"/>
-                <path d="M48 40 Q49 32 50 25" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- 3. Flower Pot (Anar / Kothi) Fountain Firecracker -->
-        <div id="bharat-diwali-anar-prop" class="bharat-diwali-prop bharat-diwali-prop--anar" title="<?php esc_attr_e( 'Flower Pot (Anar) — Click to burst spark fountain! 🎆', 'bharat-ai-marketing' ); ?>">
-            <div class="anar-nozzle-glow"></div>
-            <svg class="anar-pot-svg" viewBox="0 0 60 70" fill="none">
-                <defs>
-                    <linearGradient id="anarConeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ef4444"/>
-                        <stop offset="50%" stop-color="#dc2626"/>
-                        <stop offset="100%" stop-color="#991b1b"/>
-                    </linearGradient>
-                    <linearGradient id="anarFoilGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#f59e0b"/>
-                        <stop offset="50%" stop-color="#fde047"/>
-                        <stop offset="100%" stop-color="#d97706"/>
-                    </linearGradient>
-                </defs>
-                <!-- Ground base shadow -->
-                <ellipse cx="30" cy="65" rx="24" ry="4" fill="#000" opacity="0.4"/>
-                <!-- Terracotta Anar Cone -->
-                <path d="M26 12 L8 62 Q30 68 52 62 L34 12 Z" fill="url(#anarConeGrad)" stroke="#7f1d1d" stroke-width="1.5"/>
-                <!-- Festive Gold Foil Pattern Bands -->
-                <path d="M22 24 L38 24 M18 36 L42 36 M14 48 L46 48" stroke="url(#anarFoilGrad)" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Top Nozzle Neck -->
-                <rect x="25" y="8" width="10" height="6" rx="2" fill="#451a03" stroke="#fbbf24" stroke-width="1.5"/>
-                <!-- Burning Ember Fuse -->
-                <circle cx="30" cy="8" r="3" fill="#ffffff"/>
-            </svg>
-        </div>
-
-        <!-- 4. Chakedi (Chakri / Ground Spinner) Wheel Firecracker -->
-        <div id="bharat-diwali-chakri-prop" class="bharat-diwali-prop bharat-diwali-prop--chakri" title="<?php esc_attr_e( 'Chakedi (Chakri) — Click for turbo spinning fire! 🌀', 'bharat-ai-marketing' ); ?>">
-            <div class="chakri-ground-aura"></div>
-            <!-- Spinning Concentric Rangoli Disc -->
-            <svg class="chakri-disc-svg" viewBox="0 0 80 80" fill="none">
-                <defs>
-                    <radialGradient id="chakriSparks" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="35%" stop-color="#fde047"/>
-                        <stop offset="70%" stop-color="#f97316"/>
-                        <stop offset="100%" stop-color="#dc2626"/>
-                    </radialGradient>
-                </defs>
-                <!-- Outer Fire Ring -->
-                <circle cx="40" cy="40" r="38" fill="url(#chakriSparks)"/>
-                <!-- Festive Coiled Spiral Ribbons -->
-                <path d="M40 8 A32 32 0 0 1 72 40 A32 32 0 0 1 40 72 A32 32 0 0 1 8 40 Z" stroke="#b91c1c" stroke-width="3" fill="none"/>
-                <!-- Saffron & Emerald Swirls -->
-                <circle cx="40" cy="40" r="24" fill="#047857"/>
-                <circle cx="40" cy="40" r="16" fill="#f59e0b"/>
-                <circle cx="40" cy="40" r="8" fill="#ffffff"/>
-                <!-- Center Pivot Pin -->
-                <circle cx="40" cy="40" r="3" fill="#1e1b4b"/>
-            </svg>
-        </div>
-    </div>
-
-    <!-- ── Floating Interactive Diwali Controller & Landing Page Toggle ── -->
-    <div id="bharat-diwali-floating-widget" class="bharat-diwali-floating-widget">
-        <span class="bharat-diwali-widget-icon">🪔</span>
-        <span class="bharat-diwali-widget-title"><?php esc_html_e( 'Diwali Festival Mode', 'bharat-ai-marketing' ); ?></span>
-
-        <!-- Interactive Switch -->
-        <label class="bharat-diwali-switch" for="bharat-floating-diwali-toggle" title="<?php esc_attr_e( 'Toggle Diwali Celebrations', 'bharat-ai-marketing' ); ?>">
-            <input type="checkbox" id="bharat-floating-diwali-toggle" <?php checked( $diwali_enabled, true ); ?>>
-            <span class="bharat-diwali-switch__slider"></span>
-        </label>
-
-        <!-- Quick Rocket Launch Trigger -->
-        <button type="button" id="bharat-diwali-launch-trigger" class="bharat-diwali-btn-rocket" title="<?php esc_attr_e( 'Launch firework rocket!', 'bharat-ai-marketing' ); ?>">
-            <span>🚀</span> <span><?php esc_html_e( 'Launch Rocket', 'bharat-ai-marketing' ); ?></span>
-        </button>
-
-        <!-- Sound Synthesizer Toggle -->
-        <button type="button" id="bharat-diwali-sound-toggle" class="bharat-diwali-btn-sound" title="<?php esc_attr_e( 'Toggle firecracker sounds', 'bharat-ai-marketing' ); ?>" aria-pressed="false">
-            <span class="sound-icon">🔇</span>
-            <span class="sound-label"><?php esc_html_e( 'Sound', 'bharat-ai-marketing' ); ?></span>
-        </button>
-    </div>
-    <?php
-}
-add_action( 'wp_footer', 'bharat_ai_diwali_festival_frontend' );
 
 /**
  * Performance: Add loading="lazy" to all <img> tags rendered inside

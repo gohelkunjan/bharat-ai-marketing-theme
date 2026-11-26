@@ -3,7 +3,7 @@ Contributors: gohelkunjan
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, wide-blocks
@@ -18,7 +18,14 @@ A high-conversion, futuristic Block Theme designed for AI SaaS, digital marketin
 
 Bharat AI Marketing is a modern WordPress Block Theme with a striking dark-mode aesthetic, glassmorphism UI components, and conversion-optimized block patterns. Designed for AI SaaS products, digital marketing agencies, and tech startups who want a premium, high-performance website.
 
-Fully compatible with the Bharat AI Marketing Pro Addon companion plugin to unlock premium global styling variations (Luxury Gold, Neon Cyberpunk, Midnight Emerald, Slate Tech) and interactive FSE block elements.
+Fully compatible with the [Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/) companion plugin to unlock **9 premium global styling variations** — including the **new Christmas 2026 festive skin** (Midnight Evergreen, Holly Crimson & Starlight Gold), Luxury Obsidian Gold, Midnight Emerald, Neon Cyberpunk, Slate Tech, Royal Amethyst, Electric Amber, and Prismatic Light Mode — plus interactive FSE block elements.
+
+**What's New in Pro Addon (Christmas 2026 Edition):**
+
+* **New Christmas 2026 Global Skin:** 1-click holiday transformation with Midnight Evergreen, Deep Pine Surface, Holly Crimson, Starlight Gold, and Mistletoe Green accents
+* **9 Global Style Variations:** Instant 1-click theme skin swapper in `Appearance > Bharat AI Pro`
+* **Conversion-Focused Pro Patterns:** Interactive ROI Pricing Calculator, Live OpenRouter AI Chatbot, Complex SaaS Hero Dashboard, Festive Flash Sale Hero with live countdown, and Festive Deals Pricing Cards
+* **[Get Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/)**
 
 **Key Features:**
 
@@ -44,9 +51,15 @@ Fully compatible with the Bharat AI Marketing Pro Addon companion plugin to unlo
 Yes, Bharat AI Marketing is a 100% block-based theme supporting Full Site Editing (FSE).
 
 = Do I need the Pro Addon? =
-The base theme works beautifully on its own, but the Pro Addon unlocks advanced style variations and exclusive blocks (like the ROI calculator and typing headline effect).
+The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/) unlocks 9 global style variations (including Christmas 2026) and exclusive blocks (like the ROI calculator, live AI chatbot, and typing headline effect).
 
 == Changelog ==
+
+= 2.2.3 =
+* Enhancement: Highlighted the new **Christmas 2026** Pro style in the Theme Dashboard (`Appearance > Bharat AI Theme`) top header banner with palette swatches, direct Freemius Pro Addon CTA, and a full-width Pro spotlight card.
+* Enhancement: Updated WordPress.org theme description and FAQ with all 9 Pro global style variations and direct Pro Addon links.
+* Update: Removed Indian Festival Diwali Mode (frontend canvas/props, floating controller widget, admin dashboard toggle, and Diwali-specific CSS/JS).
+* Update: Simplified the Sticky Top Promo Bar to use the standard styling, copy, and rotating ticker.
 
 = 2.2.2 =
 * Feature: Added Indian Festival Diwali Celebration Mode featuring high-performance 60fps canvas fireworks, ascending fire rockets, multi-color particle bursts, continuous flower pot (anar) spark fountains, spinning chakedi (chakri) ground fireworks, flickering clay Diyas (Dipak) with 3-layer animated flames, and overhead decorative toran fairy lights.
