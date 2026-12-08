@@ -75,7 +75,7 @@
 			<h4 class="wp-block-heading has-text-color has-text-color" style="margin-top:0;margin-bottom:0.5rem;font-weight:600;font-size:1rem">Security Flows</h4>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"textColor":"text-muted","style":{"typography":{"fontSize":"0.875rem"}}} -->
-			<p class="has-text-muted-color has-text-color" style="font-size:0.875rem">Protect and set to mover your marketing component users, set and pointatiate uticinn.</p>
+			<p class="has-text-muted-color has-text-color" style="font-size:0.875rem">Automate intelligent marketing workflows with smart triggers, conditional routing, and real-time guardrails.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

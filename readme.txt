@@ -3,7 +3,7 @@ Contributors: gohelkunjan
 Requires at least: 6.4
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, wide-blocks
@@ -54,6 +54,14 @@ Yes, Bharat AI Marketing is a 100% block-based theme supporting Full Site Editin
 The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/) unlocks 9 global style variations (including Christmas 2026) and exclusive blocks (like the ROI calculator, live AI chatbot, and typing headline effect).
 
 == Changelog ==
+
+= 2.2.4 =
+* New: Added the Christmas 2026 Special Promo block pattern (`bharat-ai-marketing/christmas-2026-promo`) with highlight-driven cards and CTAs, and integrated it into `templates/front-page.html` and `templates/home.html`.
+* Enhancement: Upgraded the Sticky Top Promo Bar with the Christmas 2026 Special highlight design (Midnight Evergreen, Holly Crimson, and Starlight Gold accents) and updated rotating holiday messaging.
+* Enhancement: Added theme-adaptive highlight design utilities (`.bharat-christmas-card`, `.bharat-christmas-badge`, `.bharat-christmas-highlight-box`, `.bharat-highlight-card`, `.bharat-highlight-pill`) supporting all dark global style variations as well as Prismatic Light Mode.
+* Enhancement: Synchronized `.bharat-floating-header` top offset with the active Sticky Promo Bar (`html.bharat-promo-bar-active`) across desktop and mobile viewports.
+* Responsive: Standardized top/bottom section padding across desktop and tablet/mobile viewports, eliminated `is-layout-flow` vertical block-gap stacking between full-width sections, normalized inner subtitle margins, and prevented Trust Bar double-padding.
+* Fix: Fixed mobile `.bharat-gradient-text` forced font-size override, replaced placeholder copy in `patterns/features-grid.php`, switched asset versioning from `time()` to the theme version for proper browser caching, and improved admin AJAX error notices.
 
 = 2.2.3 =
 * Enhancement: Highlighted the new **Christmas 2026** Pro style in the Theme Dashboard (`Appearance > Bharat AI Theme`) top header banner with palette swatches, direct Freemius Pro Addon CTA, and a full-width Pro spotlight card.

@@ -197,7 +197,7 @@ if ( ! function_exists( 'bharat_ai_styles' ) ) :
 		// Register theme stylesheet.
 		$theme_version = wp_get_theme()->get( 'Version' );
 
-		$version_string = time(); // Dynamic timestamp cache buster to force browser loading our latest css changes
+		$version_string = $theme_version ? $theme_version : '2.1.0';
 		wp_register_style(
 			'bharat-ai-marketing-style',
 			get_template_directory_uri() . '/style.css',
@@ -427,8 +427,9 @@ function bharat_ai_theme_promo_page_html() {
 			const container = document.getElementById('bharat-promo-notice-container');
 			if (!container) return;
 			const borderCol = isSuccess ? '#10b981' : '#ef4444';
+			const noticeClass = isSuccess ? 'notice-success' : 'notice-error';
 			container.innerHTML = `
-				<div class="notice notice-success is-dismissible" style="margin: 0; border-radius: 8px; border-left-color: ${borderCol}; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: #fff; border: 1px solid #e2e8f0; border-left-width: 4px;">
+				<div class="notice ${noticeClass} is-dismissible" style="margin: 0; border-radius: 8px; border-left-color: ${borderCol}; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: #fff; border: 1px solid #e2e8f0; border-left-width: 4px;">
 					<p style="margin: 0; font-weight: 600; color: #1e293b;">✨ ${message}</p>
 					<button type="button" class="notice-dismiss" style="position: static; padding: 0; background: none; border: none; cursor: pointer; color: #94a3b8;" onclick="document.getElementById('bharat-promo-notice-container').style.display='none';">
 						<span class="screen-reader-text">Dismiss this notice.</span>
@@ -486,7 +487,7 @@ function bharat_ai_theme_promo_page_html() {
 					if (data.success) {
 						bharatShowNotice(data.data.message, true);
 					} else {
-						alert(data.data.message || 'Error saving settings.');
+						bharatShowNotice((data.data && data.data.message) || 'Error saving settings.', false);
 					}
 				})
 				.catch(err => console.error('AJAX Error:', err));
@@ -786,35 +787,21 @@ function bharat_ai_show_promo_notice() {
 	$checkout_url = 'https://checkout.freemius.com/widget/30430/plan/50001/';
 	$dismiss_url = wp_nonce_url( add_query_arg( 'bharat_ai_dismiss_promo', '1' ), 'bharat_ai_dismiss_promo_nonce' );
 	?>
-	<div style="background: linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%); padding: 3px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin: 20px 20px 10px 0; position: relative; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-		<div style="background: #fff; border-radius: 10px; padding: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; position: relative; overflow: hidden;">
-			<!-- Ashoka Chakra background accent -->
-			<svg style="position: absolute; right: -30px; bottom: -60px; opacity: 0.05; width: 280px; height: 280px;" viewBox="0 0 100 100">
-				<circle cx="50" cy="50" r="45" stroke="#000080" stroke-width="2" fill="none"/>
-				<circle cx="50" cy="50" r="8" fill="#000080"/>
-				<g stroke="#000080" stroke-width="1.5">
-					<line x1="50" y1="50" x2="50" y2="5"/> <line x1="50" y1="50" x2="50" y2="95"/>
-					<line x1="50" y1="50" x2="5" y2="50"/> <line x1="50" y1="50" x2="95" y2="50"/>
-					<line x1="50" y1="50" x2="18.18" y2="18.18"/> <line x1="50" y1="50" x2="81.82" y2="81.82"/>
-					<line x1="50" y1="50" x2="18.18" y2="81.82"/> <line x1="50" y1="50" x2="81.82" y2="18.18"/>
-					<line x1="50" y1="50" x2="27.5" y2="11.0"/> <line x1="50" y1="50" x2="72.5" y2="89.0"/>
-					<line x1="50" y1="50" x2="11.0" y2="27.5"/> <line x1="50" y1="50" x2="89.0" y2="72.5"/>
-					<line x1="50" y1="50" x2="72.5" y2="11.0"/> <line x1="50" y1="50" x2="27.5" y2="89.0"/>
-					<line x1="50" y1="50" x2="89.0" y2="27.5"/> <line x1="50" y1="50" x2="11.0" y2="72.5"/>
-				</g>
-			</svg>
+	<div style="background: linear-gradient(135deg, #0e231b 0%, #07140f 55%, #4c0519 100%); padding: 2px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); margin: 20px 20px 10px 0; position: relative; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; border: 1px solid rgba(251, 191, 36, 0.4);">
+		<div style="background: linear-gradient(135deg, rgba(14, 35, 27, 0.96) 0%, rgba(7, 20, 15, 0.98) 100%); border-radius: 10px; padding: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; position: relative; overflow: hidden;">
+			<!-- Festive Starlight Glow -->
+			<div style="position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
 			
 			<div style="max-width: 680px; position: relative; z-index: 2;">
-				<span style="background: #f97316; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 8px; box-shadow: 0 2px 10px rgba(249,115,22,0.3);">🇮🇳 15 August Special Offer</span>
-				<h2 style="color: #0f172a; font-size: 1.6rem; margin: 0 0 8px 0; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2;">Supercharge Your Site with Bharat AI Pro Addon</h2>
-				<p style="font-size: 0.95rem; color: #475569; line-height: 1.5; margin: 0;">
-					<strong style="color: #16a34a; font-size: 1rem;">⭐⭐⭐⭐⭐ Trusted by 200+ Websites!</strong><br>
-					Unlock 8 premium style variations, interactive ROI calculator slider, type-headline writing effect, responsive timeline maps, and secure AI live chat support!
+				<span style="background: linear-gradient(90deg, rgba(225, 29, 72, 0.35), rgba(251, 191, 36, 0.25)); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 8px; box-shadow: 0 2px 10px rgba(225,29,72,0.25);">🎄 Christmas 2026 Special Offer</span>
+				<h2 style="color: #f8fafc; font-size: 1.55rem; margin: 0 0 8px 0; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2;">Supercharge Your Site with Bharat AI Pro Addon</h2>
+				<p style="font-size: 0.95rem; color: #a7c4b5; line-height: 1.5; margin: 0;">
+					<strong style="color: #fbbf24; font-size: 1rem;">★★★★★ Holiday Highlight:</strong> Unlock the <strong style="color: #fff;">Christmas 2026</strong> skin, 9 global style variations, interactive ROI calculator, and AI live chat support!
 				</p>
 			</div>
 			<div style="display: flex; align-items: center; gap: 15px; position: relative; z-index: 2;">
-				<a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" style="background: #16a34a; color: #fff; font-weight: 800; padding: 12px 24px; font-size: 1rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(22,163,74,0.4); text-decoration: none; display: inline-block; border: 2px solid #15803d; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Claim Offer — $19/year</a>
-				<a href="<?php echo esc_url( $dismiss_url ); ?>" style="color: #64748b; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#64748b'">Dismiss</a>
+				<a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); color: #fff; font-weight: 800; padding: 12px 24px; font-size: 0.95rem; border-radius: 8px; box-shadow: 0 4px 16px rgba(225,29,72,0.45); text-decoration: none; display: inline-block; border: 1px solid rgba(251, 191, 36, 0.55); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Claim Holiday Offer — $19/yr</a>
+				<a href="<?php echo esc_url( $dismiss_url ); ?>" style="color: #94a3b8; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">Dismiss</a>
 			</div>
 		</div>
 	</div>
@@ -837,28 +824,28 @@ function bharat_ai_sticky_promo_bar() {
     }
     $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' );
     ?>
-    <div id="bharat-promo-bar" role="banner" aria-label="<?php esc_attr_e( 'Promotional offer', 'bharat-ai-marketing' ); ?>" style="display:none;">
+    <div id="bharat-promo-bar" class="bharat-promo-bar--christmas" role="banner" aria-label="<?php esc_attr_e( 'Christmas 2026 promotional offer', 'bharat-ai-marketing' ); ?>" style="display:none;">
         <!-- Moving Shimmer Beam -->
         <div class="bharat-promo-bar__shimmer" aria-hidden="true"></div>
 
         <div class="bharat-promo-bar__inner">
-            <!-- Left: Pulsing Badge -->
+            <!-- Left: Pulsing Christmas 2026 Highlight Badge -->
             <div class="bharat-promo-bar__badge-wrapper">
                 <span class="bharat-promo-bar__badge">
                     <span class="bharat-promo-bar__badge-dot"></span>
-                    <span class="bharat-promo-bar__badge-text">⚡ LIMITED OFFER</span>
+                    <span class="bharat-promo-bar__badge-text">🎄 CHRISTMAS 2026</span>
                 </span>
             </div>
 
-            <!-- Center: Rotating Social Proof Ticker + Countdown Timer -->
+            <!-- Center: Rotating Highlight Ticker + Countdown Timer -->
             <div class="bharat-promo-bar__center">
                 <div class="bharat-promo-bar__ticker-wrap">
                     <span id="bharat-promo-ticker" class="bharat-promo-bar__ticker">
-                        🎉 <strong>7-Day Money-Back Guarantee</strong> — 100% Risk-Free Trial
+                        🎄 <strong>Christmas 2026 Special:</strong> Unlock Pro Addon &amp; Holiday Skin for just <strong>$19/yr</strong>!
                     </span>
                 </div>
 
-                <div class="bharat-promo-bar__countdown" id="bharat-promo-countdown" title="<?php esc_attr_e( 'Limited time discount offer', 'bharat-ai-marketing' ); ?>">
+                <div class="bharat-promo-bar__countdown" id="bharat-promo-countdown" title="<?php esc_attr_e( 'Christmas 2026 limited time offer', 'bharat-ai-marketing' ); ?>">
                     <span class="bharat-promo-bar__countdown-label">Ends in:</span>
                     <span class="bharat-promo-bar__countdown-timer">
                         <span class="timer-box" id="b-hours">04</span><span class="timer-sep">:</span>
@@ -871,7 +858,7 @@ function bharat_ai_sticky_promo_bar() {
             <!-- Right: High-Converting CTA & Accessible Dismiss Button -->
             <div class="bharat-promo-bar__actions">
                 <a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" rel="noopener noreferrer" class="bharat-promo-bar__cta">
-                    <span class="bharat-promo-bar__cta-text"><?php esc_html_e( 'Get Pro Addon', 'bharat-ai-marketing' ); ?></span>
+                    <span class="bharat-promo-bar__cta-text"><?php esc_html_e( 'Claim Holiday Deal', 'bharat-ai-marketing' ); ?></span>
                     <svg class="bharat-promo-bar__cta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -947,10 +934,10 @@ function bharat_ai_sticky_promo_bar() {
         var ticker = document.getElementById('bharat-promo-ticker');
         if (ticker) {
             var standardMessages = [
-                "🎉 <strong>7-Day Money-Back Guarantee</strong> — 100% Risk Free Trial!",
-                "⭐⭐⭐⭐⭐ <strong>Trusted by 200+ Websites:</strong> Boost marketing ROI by 300%!",
-                "🔥 <strong>Limited Time Offer:</strong> Hurry, get exclusive Pro Addon modules today!",
-                "🚀 <strong>Supercharge Your Site:</strong> AI live chat, ROI sliders & style variations!"
+                "🎄 <strong>Christmas 2026 Special:</strong> Unlock Pro Addon &amp; Holiday Skin for just <strong>$19/yr</strong>!",
+                "✨ <strong>Highlight Feature:</strong> 9 Global Style Variations, AI Chatbot &amp; ROI Calculator included!",
+                "🎁 <strong>Holiday Bonus:</strong> 7-Day Money-Back Guarantee — 100% Risk-Free Trial!",
+                "⭐ <strong>Trusted by 200+ Websites:</strong> Boost marketing conversions this holiday season!"
             ];
             var cities = ["Mumbai, India", "New York, USA", "London, UK", "New Delhi, India", "Tokyo, Japan", "Bengaluru, India", "Sydney, Australia", "Toronto, Canada", "Dubai, UAE", "Singapore", "Berlin, Germany", "Paris, France"];
             var pool = standardMessages;

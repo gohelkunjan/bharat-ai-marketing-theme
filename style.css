@@ -6,7 +6,7 @@ Description: A high-conversion, futuristic Block Theme designed for AI SaaS, dig
 Requires at least: 6.4
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Version: 2.2.3
+Version: 2.2.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: bharat-ai-marketing
@@ -219,18 +219,57 @@ body {
 }
 
 /* --- Global Section Padding & Margin Normalization --- */
-/* Enforce extremely consistent and balanced vertical spacing across all sections of the site,
-   eliminating double-padding gaps between consecutive dark has-background blocks */
+/* Enforce consistent, balanced vertical spacing across all full-width sections
+   on both desktop and mobile/tablet, eliminating double-padding gaps */
+main > .wp-block-group.alignfull,
+.entry-content > .wp-block-group.alignfull,
+.wp-block-post-content > .wp-block-group.alignfull,
 .wp-block-group.alignfull.has-background {
-    padding-top: clamp(2rem, 4vw, 3rem) !important;
-    padding-bottom: clamp(2rem, 4vw, 3rem) !important;
+    padding-top: clamp(2rem, 3.5vw, 3rem) !important;
+    padding-bottom: clamp(2rem, 3.5vw, 3rem) !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
+    margin-block-start: 0 !important;
+    margin-block-end: 0 !important;
 }
 
-/* Clear vertical offsets for the Hero section so it can still clear the floating header */
-.wp-block-group.alignfull.has-background.bharat-hero-bg {
-    padding-top: 9rem !important;
+/* Normalize oversized inline subtitle margins inside sections */
+.wp-block-group.alignfull > .wp-block-group > p:last-child,
+.wp-block-group.alignfull > p.has-text-align-center {
+    margin-bottom: 2rem !important;
+}
+
+/* Clear vertical offsets for the Hero section and first section on inner/page templates */
+.wp-block-group.alignfull.has-background.bharat-hero-bg,
+.wp-block-group.alignfull.bharat-hero-bg {
+    padding-top: 8rem !important;
+    padding-bottom: clamp(2.5rem, 4vw, 3.5rem) !important;
+}
+
+/* Prevent double-padding on Trust Bar wrapper (which has its own .bharat-trust-bar padding) */
+.wp-block-group.alignfull:has(.bharat-trust-bar) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.bharat-trust-bar {
+    padding: 1.75rem 1.5rem 2rem !important;
+}
+
+@media (max-width: 1024px) {
+    main > .wp-block-group.alignfull,
+    .entry-content > .wp-block-group.alignfull,
+    .wp-block-post-content > .wp-block-group.alignfull,
+    .wp-block-group.alignfull.has-background {
+        padding-top: clamp(1.75rem, 4vw, 2.25rem) !important;
+        padding-bottom: clamp(1.75rem, 4vw, 2.25rem) !important;
+    }
+
+    .wp-block-group.alignfull.has-background.bharat-hero-bg,
+    .wp-block-group.alignfull.bharat-hero-bg {
+        padding-top: 6rem !important;
+        padding-bottom: 2.25rem !important;
+    }
 }
 
 /* --- Separator Line --- */
@@ -864,10 +903,6 @@ body {
     .bharat-mockup-window {
         transform: none !important;
         margin-top: 2rem;
-    }
-
-    .bharat-gradient-text {
-        font-size: 2.25rem !important;
     }
 
     .wp-block-buttons {
@@ -2160,8 +2195,7 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
 }
 
 /* ==========================================================================
-   FEATURE 2 & 8: REDESIGNED MODERN STICKY PROMO BAR (STANDARD & DIWALI)
-   FEATURE 2 & 8: REDESIGNED MODERN STICKY PROMO BAR
+   FEATURE 2 & 8: REDESIGNED MODERN STICKY PROMO BAR (STANDARD, DIWALI & CHRISTMAS 2026)
    ========================================================================== */
 
 :root {
@@ -2443,6 +2477,16 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
 html.bharat-promo-bar-active .wp-site-blocks,
 html.bharat-promo-bar-active body {
     padding-top: var(--bharat-promo-height, 48px) !important;
+}
+
+html.bharat-promo-bar-active .bharat-floating-header {
+    top: calc(var(--bharat-promo-height, 48px) + 1rem);
+}
+
+@media (max-width: 1024px) {
+    html.bharat-promo-bar-active .bharat-floating-header {
+        top: calc(var(--bharat-promo-height, 48px) + 0.75rem);
+    }
 }
 
 /* ==========================================================================
@@ -3032,5 +3076,165 @@ html.bharat-diwali-active .bharat-diwali-toran {
     .bharat-diwali-prop--chakri {
         display: none;
         /* Keep clean on small mobile, Diyas & Rockets continue */
+    }
+}
+
+/* ==========================================================================
+   CHRISTMAS 2026 SPECIAL & HIGHLIGHT-BASED PROMOTING DESIGN SYSTEM
+   ========================================================================== */
+
+/* --- Christmas 2026 Sticky Promo Bar Variant --- */
+#bharat-promo-bar.bharat-promo-bar--christmas {
+    background: linear-gradient(90deg, #07140f 0%, #0e231b 32%, #4c0519 65%, #0e231b 100%);
+    border-bottom: 1px solid rgba(251, 191, 36, 0.38);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 1px 18px rgba(225, 29, 72, 0.22);
+}
+
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__badge {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(251, 191, 36, 0.2));
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fef3c7;
+    box-shadow: 0 0 14px rgba(225, 29, 72, 0.35);
+}
+
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__badge-dot {
+    background: #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+}
+
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__countdown {
+    background: rgba(7, 20, 15, 0.65);
+    border-color: rgba(251, 191, 36, 0.25);
+}
+
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__countdown-timer .timer-box {
+    background: rgba(225, 29, 72, 0.22);
+    color: #fde68a;
+    border-color: rgba(251, 191, 36, 0.35);
+}
+
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #1f1202;
+    font-weight: 800;
+    box-shadow: 0 2px 14px rgba(251, 191, 36, 0.45), 0 0 0 1px rgba(254, 243, 199, 0.6);
+}
+
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__cta:hover {
+    background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
+    color: #07140f;
+    box-shadow: 0 4px 20px rgba(251, 191, 36, 0.65), 0 0 0 1px #ffffff;
+}
+
+/* --- Highlight-Based Promoting Utilities --- */
+.bharat-highlight-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 35%, transparent);
+    color: var(--wp--preset--color--primary);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--wp--preset--color--primary) 14%, transparent);
+}
+
+.bharat-highlight-card {
+    position: relative;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--wp--preset--color--surface) 92%, transparent), color-mix(in srgb, var(--wp--preset--color--base) 96%, transparent)) !important;
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 35%, transparent) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 36px color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.bharat-highlight-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 55%, transparent) !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 48px color-mix(in srgb, var(--wp--preset--color--primary) 16%, transparent);
+}
+
+/* --- Christmas 2026 Special Section Card (Adapts to ALL Theme & Pro Style Variations) --- */
+.bharat-christmas-card {
+    position: relative;
+    background: radial-gradient(circle at top right, color-mix(in srgb, var(--wp--preset--color--primary) 16%, transparent) 0%, transparent 55%),
+                radial-gradient(circle at bottom left, color-mix(in srgb, var(--wp--preset--color--secondary) 14%, transparent) 0%, transparent 55%),
+                linear-gradient(145deg, color-mix(in srgb, var(--wp--preset--color--surface) 92%, transparent) 0%, color-mix(in srgb, var(--wp--preset--color--base) 96%, transparent) 100%) !important;
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 35%, transparent) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), 0 0 40px color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);
+    overflow: hidden;
+}
+
+.bharat-christmas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent), color-mix(in srgb, var(--wp--preset--color--secondary) 18%, transparent));
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 45%, transparent);
+    color: var(--wp--preset--color--primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent);
+}
+
+.bharat-christmas-highlight-box {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 22%, rgba(255, 255, 255, 0.08));
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bharat-christmas-highlight-box:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 55%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent);
+}
+
+body.has-light-base-background-color .bharat-highlight-card,
+body.has-light-base-background-color .bharat-christmas-card {
+    background: radial-gradient(circle at top right, color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent) 0%, transparent 55%),
+                radial-gradient(circle at bottom left, color-mix(in srgb, var(--wp--preset--color--secondary) 8%, transparent) 0%, transparent 55%),
+                #FFFFFF !important;
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 30%, rgba(15, 23, 42, 0.08)) !important;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08), 0 0 24px color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent) !important;
+}
+
+body.has-light-base-background-color .bharat-christmas-highlight-box {
+    background: rgba(15, 23, 42, 0.025);
+    border-color: rgba(15, 23, 42, 0.09);
+}
+
+body.has-light-base-background-color .bharat-christmas-highlight-box:hover {
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 45%, transparent);
+}
+
+@media (max-width: 782px) {
+    .bharat-christmas-card,
+    .bharat-highlight-card {
+        padding: 2rem 1.25rem !important;
+        border-radius: 16px !important;
+    }
+
+    .bharat-christmas-highlight-box {
+        padding: 1rem 1.125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bharat-promo-bar__shimmer,
+    .bharat-promo-bar__badge-dot,
+    .bharat-trust-marquee__track {
+        animation: none !important;
     }
 }
