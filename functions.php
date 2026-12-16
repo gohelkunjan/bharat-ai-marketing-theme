@@ -939,7 +939,16 @@ function bharat_ai_sticky_promo_bar() {
                 "🎁 <strong>Holiday Bonus:</strong> 7-Day Money-Back Guarantee — 100% Risk-Free Trial!",
                 "⭐ <strong>Trusted by 100+ Active Sites:</strong> Boost marketing conversions this holiday season!"
             ];
-            var cities = ["Mumbai, India", "New York, USA", "London, UK", "New Delhi, India", "Tokyo, Japan", "Bengaluru, India", "Sydney, Australia", "Toronto, Canada", "Dubai, UAE", "Singapore", "Berlin, Germany", "Paris, France"];
+            var cities = [
+                "Mumbai, India", "New Delhi, India", "Bengaluru, India", "Hyderabad, India", "Pune, India",
+                "Ahmedabad, India", "Surat, India", "Chennai, India", "Kolkata, India", "Jaipur, India",
+                "New York, USA", "San Francisco, USA", "Austin, USA", "Chicago, USA",
+                "London, UK", "Manchester, UK", "Toronto, Canada", "Vancouver, Canada",
+                "Sydney, Australia", "Melbourne, Australia", "Dubai, UAE", "Abu Dhabi, UAE",
+                "Singapore, Singapore", "Tokyo, Japan", "Osaka, Japan", "Seoul, South Korea",
+                "Berlin, Germany", "Munich, Germany", "Paris, France", "Amsterdam, Netherlands",
+                "Zurich, Switzerland", "Dublin, Ireland", "Stockholm, Sweden"
+            ];
             var pool = standardMessages;
             var index = 0;
 
@@ -951,7 +960,7 @@ function bharat_ai_sticky_promo_bar() {
                     var finalMsg = "";
                     if (showSale) {
                         var city = cities[Math.floor(Math.random() * cities.length)];
-                        finalMsg = "🔔 <strong>1 Pro License</strong> just claimed in " + city + "!";
+                        finalMsg = '<span class="bharat-promo-bar__claim-pill">🔔 <strong>1 Pro License</strong> just claimed in <span class="bharat-promo-bar__claim-city">' + city + '</span>!</span>';
                     } else {
                         index = (index + 1) % pool.length;
                         finalMsg = pool[index];

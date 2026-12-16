@@ -2332,6 +2332,31 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
     color: #ffffff;
 }
 
+#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__ticker strong {
+    color: #fde68a;
+}
+
+.bharat-promo-bar__claim-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(225, 29, 72, 0.18));
+    border: 1px solid rgba(251, 191, 36, 0.48);
+    border-radius: 9999px;
+    padding: 2px 12px;
+    color: #fef3c7;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
+}
+
+.bharat-promo-bar__claim-city {
+    color: #fbbf24;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: rgba(251, 191, 36, 0.55);
+    text-underline-offset: 2px;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+}
+
 /* Countdown Timer */
 .bharat-promo-bar__countdown {
     display: inline-flex;
