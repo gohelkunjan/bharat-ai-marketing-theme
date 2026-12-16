@@ -358,7 +358,7 @@ function bharat_ai_save_promo_toggle_ajax() {
 add_action( 'wp_ajax_bharat_ai_save_promo_toggle', 'bharat_ai_save_promo_toggle_ajax' );
 
 function bharat_ai_theme_promo_page_html() {
-	$promo_enabled = (bool) get_option( 'bharat_ai_promo_bar_enabled', 1 );
+	$promo_enabled = (bool) get_option( 'bharat_ai_promo_bar_enabled', 0 );
 	?>
 	<div class="wrap" style="max-width: 100%; padding-right: 20px; box-sizing: border-box; margin-top: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
 
@@ -811,15 +811,18 @@ function bharat_ai_show_promo_notice() {
 
 /**
  * Redesigned Sticky Top Promo Bar.
- * Shown above the header on the frontend.
+ * Hidden by default on user installations; shown when enabled in
+ * Appearance > Bharat AI Theme or on WordPress.org / Playground previews.
  * Dismissed via JS localStorage; hidden when Pro is active.
  */
 function bharat_ai_sticky_promo_bar() {
     if ( defined( 'BHARAT_AI_PRO_VERSION' ) ) {
         return;
     }
-    // Respect the admin Enable/Disable toggle — default ON (1).
-    if ( ! get_option( 'bharat_ai_promo_bar_enabled', 1 ) ) {
+    $site_url        = home_url();
+    $is_wporg_preview = ( false !== strpos( $site_url, 'wp-themes.com' ) || false !== strpos( $site_url, 'playground.wordpress.net' ) );
+    // Hidden by default (0) on user installs; visible if opted in or on WordPress.org preview.
+    if ( ! get_option( 'bharat_ai_promo_bar_enabled', 0 ) && ! $is_wporg_preview ) {
         return;
     }
     $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' );
