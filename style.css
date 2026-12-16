@@ -3318,6 +3318,14 @@ main > .wp-block-group.alignfull.has-surface-background-color {
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
+/* Ensure inner heading/layout wrapper groups never render an unintended background box */
+.wp-block-group.alignfull > .wp-block-group:not(.has-background):not(.bharat-glass):not(.bharat-christmas-card):not(.bharat-highlight-card) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
 /* Unified frosted glass elevation across all cards, containers & footer */
 .bharat-stats-container,
 .bharat-faq-wrapper details,
