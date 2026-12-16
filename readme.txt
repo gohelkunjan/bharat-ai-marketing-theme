@@ -59,6 +59,7 @@ The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Ad
 * New: Added **Bento Grid AI Showcase** pattern (`bharat-ai-marketing/bento-grid-showcase`) featuring an asymmetric SaaS Bento layout with live metric highlights and 1-click skin swatches.
 * New: Added **AI Prompt Playbook Showcase** pattern (`bharat-ai-marketing/ai-prompt-showcase`) with ready-to-run Paid Ads, SEO, and Lifecycle Email prompt cards.
 * New: Registered two native Gutenberg block styles — **Bharat Glow Card** (`core/group`) and **Bharat Gradient Pill** (`core/button`) — with full Dark & Prismatic Light Mode support.
+* Enhancement: Upgraded the entire theme to a unified **Full-Theme Glassmorphism** design system with fixed ambient radial mesh glows, translucent section surfaces, specular top borders, and frosted `backdrop-filter` depth across all cards, stats, FAQs, blog posts, and footer (both Dark and Light modes).
 * Fix: Resolved unclickable Pro CTA link in the top promo bar when logged in (`body.admin-bar`), properly offsetting `#bharat-promo-bar` and `.bharat-floating-header` below the WordPress Admin Bar across desktop and mobile viewports.
 * Enhancement: Restricted the Sticky Promo Bar to WordPress.org live preview / Playground only (hidden on user installations), expanded the live claim ticker to 33 global & Indian cities with countries, and added glowing claim pill highlights.
 
