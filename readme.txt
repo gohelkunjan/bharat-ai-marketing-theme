@@ -56,9 +56,11 @@ The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Ad
 == Changelog ==
 
 = 2.2.5 =
-* Fix: Resolved unclickable Pro CTA link in the top promo bar when logged in (`body.admin-bar`), properly offsetting `#bharat-promo-bar` and `.bharat-floating-header` below the WordPress Admin Bar across desktop and mobile viewports, and elevating `.bharat-promo-bar__cta` z-index and pointer-events.
-* Enhancement: Removed the Theme Dashboard Sticky Promo Bar toggle and restricted the Sticky Promo Bar to WordPress.org live preview / Playground only (hidden on user installations).
-* Enhancement: Expanded the Sticky Promo Bar live claim ticker to 33 global & Indian cities with countries, added glowing claim pill highlights, and updated Theme Dashboard & ticker messaging for v2.2.5.
+* New: Added **Bento Grid AI Showcase** pattern (`bharat-ai-marketing/bento-grid-showcase`) featuring an asymmetric SaaS Bento layout with live metric highlights and 1-click skin swatches.
+* New: Added **AI Prompt Playbook Showcase** pattern (`bharat-ai-marketing/ai-prompt-showcase`) with ready-to-run Paid Ads, SEO, and Lifecycle Email prompt cards.
+* New: Registered two native Gutenberg block styles — **Bharat Glow Card** (`core/group`) and **Bharat Gradient Pill** (`core/button`) — with full Dark & Prismatic Light Mode support.
+* Fix: Resolved unclickable Pro CTA link in the top promo bar when logged in (`body.admin-bar`), properly offsetting `#bharat-promo-bar` and `.bharat-floating-header` below the WordPress Admin Bar across desktop and mobile viewports.
+* Enhancement: Restricted the Sticky Promo Bar to WordPress.org live preview / Playground only (hidden on user installations), expanded the live claim ticker to 33 global & Indian cities with countries, and added glowing claim pill highlights.
 
 = 2.2.4 =
 * New: Added the Christmas 2026 Special Promo block pattern (`bharat-ai-marketing/christmas-2026-promo`) with highlight-driven cards and CTAs, and integrated it into `templates/front-page.html` and `templates/home.html`.

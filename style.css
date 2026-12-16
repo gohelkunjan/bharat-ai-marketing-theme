@@ -3292,3 +3292,199 @@ body.has-light-base-background-color .bharat-christmas-highlight-box:hover {
         animation: none !important;
     }
 }
+
+/* ==========================================================================
+   TRENDING 2026: BENTO GRID, AI PROMPT PLAYBOOK & BLOCK STYLES
+   ========================================================================== */
+
+/* --- Gutenberg Block Styles --- */
+.wp-block-group.is-style-bharat-glow {
+    background: color-mix(in srgb, var(--wp--preset--color--surface) 88%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent) !important;
+    border-radius: 18px !important;
+    padding: 2rem !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), 0 0 28px color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wp-block-group.is-style-bharat-glow:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--wp--preset--color--primary) 55%, transparent) !important;
+}
+
+.wp-block-button.is-style-bharat-gradient-pill .wp-block-button__link {
+    background: linear-gradient(135deg, var(--wp--preset--color--primary), var(--wp--preset--color--secondary)) !important;
+    color: var(--wp--preset--color--base) !important;
+    border-radius: 9999px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+}
+
+body.has-light-base-background-color .wp-block-button.is-style-bharat-gradient-pill .wp-block-button__link {
+    color: #FFFFFF !important;
+}
+
+body.has-light-base-background-color .wp-block-group.is-style-bharat-glow {
+    background: #FFFFFF !important;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07), 0 0 24px color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent);
+}
+
+/* --- Bento Grid Showcase --- */
+.bharat-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.bharat-bento-card {
+    padding: 1.75rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.bharat-bento-card--wide {
+    grid-column: span 2;
+}
+
+.bharat-bento-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--wp--preset--color--primary);
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 28%, transparent);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+}
+
+.bharat-bento-title {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--wp--preset--color--text);
+}
+
+.bharat-bento-desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--wp--preset--color--text-muted);
+}
+
+.bharat-bento-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.has-light-base-background-color .bharat-bento-metrics {
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.bharat-bento-metric__val {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--wp--preset--color--primary);
+    line-height: 1.1;
+}
+
+.bharat-bento-metric__lbl {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--wp--preset--color--text-muted);
+    margin-top: 4px;
+}
+
+.bharat-bento-swatches {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.5rem;
+}
+
+.bharat-bento-swatches span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 1024px) {
+    .bharat-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .bharat-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bharat-bento-card--wide {
+        grid-column: span 1;
+    }
+
+    .bharat-bento-metrics {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+/* --- AI Prompt Playbook Showcase --- */
+.bharat-prompt-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--wp--preset--color--primary);
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+    padding: 3px 10px;
+    border-radius: 9999px;
+    margin-bottom: 0.85rem;
+}
+
+.bharat-prompt-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--wp--preset--color--text);
+}
+
+.bharat-prompt-code {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--wp--preset--color--text-muted);
+    margin-bottom: 1rem;
+}
+
+body.has-light-base-background-color .bharat-prompt-code {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.09);
+}
+
+.bharat-prompt-footer {
+    font-size: 0.8125rem;
+    color: var(--wp--preset--color--text-muted);
+}
+
+.bharat-prompt-footer strong {
+    color: var(--wp--preset--color--success);
+}

@@ -183,6 +183,24 @@ if ( ! function_exists( 'bharat_ai_register_patterns' ) ) :
 				'label' => __( 'Bharat Outline', 'bharat-ai-marketing' ),
 			)
 		);
+
+		// Register a gradient pill button block style.
+		register_block_style(
+			'core/button',
+			array(
+				'name'  => 'bharat-gradient-pill',
+				'label' => __( 'Bharat Gradient Pill', 'bharat-ai-marketing' ),
+			)
+		);
+
+		// Register a glow card block style for Group blocks.
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'bharat-glow',
+				'label' => __( 'Bharat Glow Card', 'bharat-ai-marketing' ),
+			)
+		);
 	}
 endif;
 add_action( 'init', 'bharat_ai_register_patterns' );
