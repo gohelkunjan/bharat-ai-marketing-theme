@@ -3381,6 +3381,14 @@ body.has-light-base-background-color .bharat-footer {
     border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
 
+body.has-light-base-background-color .bharat-icon-box {
+    border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+body.has-light-base-background-color .bharat-bento-swatches span {
+    border-color: rgba(15, 23, 42, 0.15);
+}
+
 /* ==========================================================================
    TRENDING 2026: BENTO GRID, AI PROMPT PLAYBOOK & BLOCK STYLES
    ========================================================================== */
