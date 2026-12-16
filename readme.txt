@@ -57,7 +57,8 @@ The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Ad
 
 = 2.2.5 =
 * Fix: Resolved unclickable Pro CTA link in the top promo bar when logged in (`body.admin-bar`), properly offsetting `#bharat-promo-bar` and `.bharat-floating-header` below the WordPress Admin Bar across desktop and mobile viewports, and elevating `.bharat-promo-bar__cta` z-index and pointer-events.
-* Enhancement: Updated Theme Dashboard (`Appearance > Bharat AI Theme`) and Sticky Promo Bar messaging for the v2.2.5 release with consistent `100+ Active Sites` social proof.
+* Enhancement: Removed the Theme Dashboard Sticky Promo Bar toggle and restricted the Sticky Promo Bar to WordPress.org live preview / Playground only (hidden on user installations).
+* Enhancement: Expanded the Sticky Promo Bar live claim ticker to 33 global & Indian cities with countries, added glowing claim pill highlights, and updated Theme Dashboard & ticker messaging for v2.2.5.
 
 = 2.2.4 =
 * New: Added the Christmas 2026 Special Promo block pattern (`bharat-ai-marketing/christmas-2026-promo`) with highlight-driven cards and CTAs, and integrated it into `templates/front-page.html` and `templates/home.html`.

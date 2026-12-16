@@ -318,181 +318,9 @@ function bharat_ai_theme_add_promo_menu() {
 }
 add_action( 'admin_menu', 'bharat_ai_theme_add_promo_menu' );
 
-/**
- * Save handler: promo bar enable/disable toggle.
- * Triggered by admin-post action bharat_ai_save_promo_toggle.
- */
-function bharat_ai_save_promo_toggle() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Unauthorised.', 'bharat-ai-marketing' ) );
-	}
-	check_admin_referer( 'bharat_ai_promo_toggle_nonce', 'bharat_ai_promo_nonce' );
-	$enabled = ( ! empty( $_POST['bharat_ai_promo_bar_enabled'] ) && '1' === (string) $_POST['bharat_ai_promo_bar_enabled'] ) ? 1 : 0;
-	update_option( 'bharat_ai_promo_bar_enabled', $enabled );
-	wp_safe_redirect(
-		add_query_arg(
-			array( 'page' => 'bharat-ai-theme-dashboard', 'promo_saved' => '1' ),
-			admin_url( 'themes.php' )
-		)
-	);
-	exit;
-}
-add_action( 'admin_post_bharat_ai_save_promo_toggle', 'bharat_ai_save_promo_toggle' );
-
-/**
- * AJAX Save handler: promo bar enable/disable toggle.
- * Hooked to wp_ajax_bharat_ai_save_promo_toggle.
- */
-function bharat_ai_save_promo_toggle_ajax() {
-	check_ajax_referer( 'bharat_ai_promo_toggle_nonce', 'bharat_ai_promo_nonce' );
-	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( array( 'message' => __( 'Unauthorised.', 'bharat-ai-marketing' ) ) );
-	}
-	$enabled = ( ! empty( $_POST['bharat_ai_promo_bar_enabled'] ) && '1' === (string) $_POST['bharat_ai_promo_bar_enabled'] ) ? 1 : 0;
-	update_option( 'bharat_ai_promo_bar_enabled', $enabled );
-	wp_send_json_success( array(
-		'message' => $enabled ? __( 'Sticky Promo Bar enabled.', 'bharat-ai-marketing' ) : __( 'Sticky Promo Bar disabled.', 'bharat-ai-marketing' ),
-		'enabled' => $enabled
-	) );
-}
-add_action( 'wp_ajax_bharat_ai_save_promo_toggle', 'bharat_ai_save_promo_toggle_ajax' );
-
 function bharat_ai_theme_promo_page_html() {
-	$promo_enabled = (bool) get_option( 'bharat_ai_promo_bar_enabled', 0 );
 	?>
 	<div class="wrap" style="max-width: 100%; padding-right: 20px; box-sizing: border-box; margin-top: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-
-		<!-- ── Dynamic AJAX Notice Container ── -->
-		<div id="bharat-promo-notice-container" style="margin-bottom: 18px; display: none; transition: opacity 0.3s ease;"></div>
-
-		<!-- ── Settings Toggle Cards Grid ── -->
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 24px;">
-
-			<!-- 1. Sticky Promo Bar Toggle Card -->
-			<div style="background:#fff;padding:18px 24px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;">
-				<div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1;">
-					<div id="bharat-toggle-icon-bg" style="width:44px;height:44px;background:<?php echo $promo_enabled ? 'linear-gradient(135deg,#7c3aed,#06b6d4)' : '#f1f5f9'; ?>;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.3s;">
-						<svg id="bharat-toggle-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="<?php echo $promo_enabled ? '#fff' : '#94a3b8'; ?>" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-					</div>
-					<div style="min-width:0;flex:1;">
-						<div style="font-size:0.95rem;font-weight:700;color:#0f172a;">Sticky Promo Bar</div>
-						<div id="bharat-promo-status-desc" style="font-size:0.8125rem;color:#64748b;margin-top:3px;">
-							<?php if ( $promo_enabled ) : ?>
-								<span style="color:#10b981;">●</span> <strong>Enabled</strong> — Visible to all site visitors
-							<?php else : ?>
-								<span style="color:#ef4444;">●</span> <strong>Disabled</strong> — Hidden from site visitors
-							<?php endif; ?>
-						</div>
-					</div>
-				</div>
-				<form id="bharat-promo-toggle-form" method="post" style="display:flex;align-items:center;gap:12px;flex-shrink:0;margin:0;">
-					<?php wp_nonce_field( 'bharat_ai_promo_toggle_nonce', 'bharat_ai_promo_nonce' ); ?>
-					<label for="bharat-promo-toggle" style="display:flex;align-items:center;gap:10px;cursor:pointer;margin:0;">
-						<div style="position:relative;width:52px;height:28px;">
-							<input
-								type="checkbox"
-								id="bharat-promo-toggle"
-								name="bharat_ai_promo_bar_enabled"
-								value="1"
-								<?php checked( $promo_enabled, true ); ?>
-								style="opacity:0;width:0;height:0;position:absolute;"
-								onchange="bharatTogglePromoBar(this)"
-							/>
-							<div id="bharat-toggle-track" style="
-								width:52px;height:28px;border-radius:9999px;
-								background:<?php echo $promo_enabled ? 'linear-gradient(90deg,#7c3aed,#06b6d4)' : '#cbd5e1'; ?>;
-								position:relative;cursor:pointer;
-								box-shadow:<?php echo $promo_enabled ? '0 0 0 3px rgba(124,58,237,0.18)' : 'none'; ?>;
-								transition:background 0.25s ease,box-shadow 0.25s ease;
-							">
-								<div id="bharat-toggle-knob" style="
-									position:absolute;top:3px;
-									left:<?php echo $promo_enabled ? '27px' : '3px'; ?>;
-									width:22px;height:22px;border-radius:50%;
-									background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.2);
-									transition:left 0.25s ease;
-								"></div>
-							</div>
-						</div>
-						<span id="bharat-toggle-status-label" style="font-size:0.875rem;font-weight:700;color:<?php echo $promo_enabled ? '#7c3aed' : '#94a3b8'; ?>;min-width:28px;"><?php echo $promo_enabled ? 'ON' : 'OFF'; ?></span>
-					</label>
-				</form>
-			</div>
-
-		</div>
-		<!-- /Settings Toggle Cards Grid -->
-
-		<script>
-		function bharatShowNotice(message, isSuccess) {
-			const container = document.getElementById('bharat-promo-notice-container');
-			if (!container) return;
-			const borderCol = isSuccess ? '#10b981' : '#ef4444';
-			const noticeClass = isSuccess ? 'notice-success' : 'notice-error';
-			container.innerHTML = `
-				<div class="notice ${noticeClass} is-dismissible" style="margin: 0; border-radius: 8px; border-left-color: ${borderCol}; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); background: #fff; border: 1px solid #e2e8f0; border-left-width: 4px;">
-					<p style="margin: 0; font-weight: 600; color: #1e293b;">✨ ${message}</p>
-					<button type="button" class="notice-dismiss" style="position: static; padding: 0; background: none; border: none; cursor: pointer; color: #94a3b8;" onclick="document.getElementById('bharat-promo-notice-container').style.display='none';">
-						<span class="screen-reader-text">Dismiss this notice.</span>
-					</button>
-				</div>
-			`;
-			container.style.display = 'block';
-			container.style.opacity = '1';
-			setTimeout(() => {
-				container.style.opacity = '0';
-				setTimeout(() => {
-					if (container.style.opacity === '0') container.style.display = 'none';
-				}, 300);
-			}, 4000);
-		}
-
-		function bharatTogglePromoBar(checkbox) {
-			const isChecked = checkbox.checked;
-			const form = checkbox.form;
-			const toggleTrack = document.getElementById('bharat-toggle-track');
-			const toggleKnob = document.getElementById('bharat-toggle-knob');
-			const toggleLabel = document.getElementById('bharat-toggle-status-label');
-			const toggleIconBg = document.getElementById('bharat-toggle-icon-bg');
-			const toggleIconSvg = document.getElementById('bharat-toggle-icon-svg');
-			const statusDesc = document.getElementById('bharat-promo-status-desc');
-
-			if (isChecked) {
-				toggleTrack.style.background = 'linear-gradient(90deg,#7c3aed,#06b6d4)';
-				toggleTrack.style.boxShadow = '0 0 0 3px rgba(124,58,237,0.18)';
-				toggleKnob.style.left = '27px';
-				toggleLabel.textContent = 'ON';
-				toggleLabel.style.color = '#7c3aed';
-				if (toggleIconBg) toggleIconBg.style.background = 'linear-gradient(135deg,#7c3aed,#06b6d4)';
-				if (toggleIconSvg) toggleIconSvg.setAttribute('stroke', '#fff');
-				if (statusDesc) statusDesc.innerHTML = '<span style="color:#10b981;">●</span> <strong>Enabled</strong> — Visible to all site visitors';
-			} else {
-				toggleTrack.style.background = '#cbd5e1';
-				toggleTrack.style.boxShadow = 'none';
-				toggleKnob.style.left = '3px';
-				toggleLabel.textContent = 'OFF';
-				toggleLabel.style.color = '#94a3b8';
-				if (toggleIconBg) toggleIconBg.style.background = '#f1f5f9';
-				if (toggleIconSvg) toggleIconSvg.setAttribute('stroke', '#94a3b8');
-				if (statusDesc) statusDesc.innerHTML = '<span style="color:#ef4444;">●</span> <strong>Disabled</strong> — Hidden from site visitors';
-			}
-
-			const formData = new FormData();
-			formData.append('action', 'bharat_ai_save_promo_toggle');
-			formData.append('bharat_ai_promo_nonce', form.querySelector('[name="bharat_ai_promo_nonce"]').value);
-			formData.append('bharat_ai_promo_bar_enabled', isChecked ? '1' : '0');
-
-			fetch(ajaxurl, { method: 'POST', body: formData })
-				.then(r => r.json())
-				.then(data => {
-					if (data.success) {
-						bharatShowNotice(data.data.message, true);
-					} else {
-						bharatShowNotice((data.data && data.data.message) || 'Error saving settings.', false);
-					}
-				})
-				.catch(err => console.error('AJAX Error:', err));
-		}
-		</script>
 
 		<?php $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' ); ?>
 		<!-- Header Banner -->
@@ -819,10 +647,10 @@ function bharat_ai_sticky_promo_bar() {
     if ( defined( 'BHARAT_AI_PRO_VERSION' ) ) {
         return;
     }
-    $site_url        = home_url();
+    $site_url         = home_url();
     $is_wporg_preview = ( false !== strpos( $site_url, 'wp-themes.com' ) || false !== strpos( $site_url, 'playground.wordpress.net' ) );
-    // Hidden by default (0) on user installs; visible if opted in or on WordPress.org preview.
-    if ( ! get_option( 'bharat_ai_promo_bar_enabled', 0 ) && ! $is_wporg_preview ) {
+    // Only display on WordPress.org live preview / Playground; hidden on user installations.
+    if ( ! $is_wporg_preview ) {
         return;
     }
     $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' );
