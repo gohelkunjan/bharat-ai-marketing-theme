@@ -6,7 +6,7 @@ Description: A high-conversion, futuristic Block Theme designed for AI SaaS, dig
 Requires at least: 6.4
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Version: 2.2.4
+Version: 2.2.5
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: bharat-ai-marketing
@@ -2207,7 +2207,7 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 99999;
+    z-index: 100000;
     background: linear-gradient(90deg, #090d16 0%, #1e1b4b 35%, #0f172a 70%, #172554 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(16px);
@@ -2382,6 +2382,9 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
 }
 
 .bharat-promo-bar__cta {
@@ -2398,6 +2401,10 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.35);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     white-space: nowrap;
+    position: relative;
+    z-index: 6;
+    pointer-events: auto;
+    cursor: pointer;
 }
 
 .bharat-promo-bar__cta:hover {
@@ -2473,19 +2480,41 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
     color: #3f1502;
 }
 
-/* Header offset sync */
+/* Header & Admin Bar offset sync */
 html.bharat-promo-bar-active .wp-site-blocks,
 html.bharat-promo-bar-active body {
     padding-top: var(--bharat-promo-height, 48px) !important;
+}
+
+body.admin-bar #bharat-promo-bar {
+    top: 32px;
 }
 
 html.bharat-promo-bar-active .bharat-floating-header {
     top: calc(var(--bharat-promo-height, 48px) + 1rem);
 }
 
+html.bharat-promo-bar-active body.admin-bar .bharat-floating-header {
+    top: calc(32px + var(--bharat-promo-height, 48px) + 1rem);
+}
+
 @media (max-width: 1024px) {
     html.bharat-promo-bar-active .bharat-floating-header {
         top: calc(var(--bharat-promo-height, 48px) + 0.75rem);
+    }
+
+    html.bharat-promo-bar-active body.admin-bar .bharat-floating-header {
+        top: calc(32px + var(--bharat-promo-height, 48px) + 0.75rem);
+    }
+}
+
+@media (max-width: 782px) {
+    body.admin-bar #bharat-promo-bar {
+        top: 46px;
+    }
+
+    html.bharat-promo-bar-active body.admin-bar .bharat-floating-header {
+        top: calc(46px + var(--bharat-promo-height, 48px) + 0.75rem);
     }
 }
 

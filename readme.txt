@@ -3,7 +3,7 @@ Contributors: gohelkunjan
 Requires at least: 6.4
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 2.2.4
+Stable tag: 2.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, wide-blocks
@@ -54,6 +54,10 @@ Yes, Bharat AI Marketing is a 100% block-based theme supporting Full Site Editin
 The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/) unlocks 9 global style variations (including Christmas 2026) and exclusive blocks (like the ROI calculator, live AI chatbot, and typing headline effect).
 
 == Changelog ==
+
+= 2.2.5 =
+* Fix: Resolved unclickable Pro CTA link in the top promo bar when logged in (`body.admin-bar`), properly offsetting `#bharat-promo-bar` and `.bharat-floating-header` below the WordPress Admin Bar across desktop and mobile viewports, and elevating `.bharat-promo-bar__cta` z-index and pointer-events.
+* Enhancement: Updated Theme Dashboard (`Appearance > Bharat AI Theme`) and Sticky Promo Bar messaging for the v2.2.5 release with consistent `100+ Active Sites` social proof.
 
 = 2.2.4 =
 * New: Added the Christmas 2026 Special Promo block pattern (`bharat-ai-marketing/christmas-2026-promo`) with highlight-driven cards and CTAs, and integrated it into `templates/front-page.html` and `templates/home.html`.

@@ -501,7 +501,7 @@ function bharat_ai_theme_promo_page_html() {
 				<div style="flex: 1 1 480px;">
 					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
 						<span style="background: rgba(0, 242, 255, 0.1); border: 1px solid rgba(0, 242, 255, 0.3); color: #00f0ff; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Active Installation: v<?php echo esc_html( wp_get_theme()->get( 'Version' ) ); ?></span>
-						<span style="background: linear-gradient(90deg, rgba(225, 29, 72, 0.28), rgba(251, 191, 36, 0.22)); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.3px;">🎄 NEW IN PRO: Christmas 2026 Style</span>
+						<span style="background: linear-gradient(90deg, rgba(225, 29, 72, 0.28), rgba(251, 191, 36, 0.22)); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.3px;">🎄 NEW IN v2.2.5: Christmas 2026 &amp; Multi-Style Highlights</span>
 					</div>
 					<h1 style="color: #fff; font-size: 2.5rem; margin: 15px 0 10px 0; font-weight: 800; letter-spacing: -0.5px;">Welcome to Bharat AI Marketing!</h1>
 					<p style="font-size: 1.1rem; color: #cbd5e1; line-height: 1.6; max-width: 720px; margin: 0 0 22px 0;">
@@ -937,7 +937,7 @@ function bharat_ai_sticky_promo_bar() {
                 "🎄 <strong>Christmas 2026 Special:</strong> Unlock Pro Addon &amp; Holiday Skin for just <strong>$19/yr</strong>!",
                 "✨ <strong>Highlight Feature:</strong> 9 Global Style Variations, AI Chatbot &amp; ROI Calculator included!",
                 "🎁 <strong>Holiday Bonus:</strong> 7-Day Money-Back Guarantee — 100% Risk-Free Trial!",
-                "⭐ <strong>Trusted by 200+ Websites:</strong> Boost marketing conversions this holiday season!"
+                "⭐ <strong>Trusted by 100+ Active Sites:</strong> Boost marketing conversions this holiday season!"
             ];
             var cities = ["Mumbai, India", "New York, USA", "London, UK", "New Delhi, India", "Tokyo, Japan", "Bengaluru, India", "Sydney, Australia", "Toronto, Canada", "Dubai, UAE", "Singapore", "Berlin, Germany", "Paris, France"];
             var pool = standardMessages;
