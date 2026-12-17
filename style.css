@@ -26,6 +26,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 html {
     overflow-x: hidden;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
 }
 
 body {
@@ -85,6 +87,12 @@ body {
 .bharat-main-inner {
     padding-top: 8.5rem !important;
     padding-bottom: 4rem !important;
+}
+
+/* Prevent double top/bottom padding on custom page templates composed of alignfull sections */
+main.bharat-main-inner:has(> .wp-block-group.alignfull) {
+    padding-top: 5.5rem !important;
+    padding-bottom: 0 !important;
 }
 
 .bharat-main-inner .wp-block-post-title,

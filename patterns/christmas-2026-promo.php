@@ -6,8 +6,8 @@
  * Description: A highlight-based Christmas 2026 special promotional section that adapts to all theme and Pro style variations.
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"},"margin":{"top":"0px","bottom":"0px"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-base-background-color has-background" style="margin-top:0px;margin-bottom:0px;padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"},"margin":{"top":"0px","bottom":"0px"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-background-color has-background" style="margin-top:0px;margin-bottom:0px;padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
 
 	<!-- wp:group {"align":"wide","className":"bharat-christmas-card","style":{"spacing":{"padding":{"top":"2.75rem","right":"2.5rem","bottom":"2.75rem","left":"2.5rem"}}},"layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignwide bharat-christmas-card" style="padding-top:2.75rem;padding-right:2.5rem;padding-bottom:2.75rem;padding-left:2.5rem">

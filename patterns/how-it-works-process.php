@@ -6,8 +6,8 @@
  * Description: 4-step modern horizontal interactive process timeline with glowing numbers and connected indicators.
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"clamp(3rem, 6vw, 5rem)","bottom":"clamp(3rem, 6vw, 5rem)"},"margin":{"top":"0px","bottom":"0px"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-background-color has-background" style="margin-top:0px;margin-bottom:0px;padding-top:clamp(3rem, 6vw, 5rem);padding-bottom:clamp(3rem, 6vw, 5rem)">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"clamp(3rem, 6vw, 5rem)","bottom":"clamp(3rem, 6vw, 5rem)"},"margin":{"top":"0px","bottom":"0px"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-base-background-color has-background" style="margin-top:0px;margin-bottom:0px;padding-top:clamp(3rem, 6vw, 5rem);padding-bottom:clamp(3rem, 6vw, 5rem)">
 
 	<!-- wp:group {"layout":{"type":"constrained","contentSize":"750px"}} -->
 	<div class="wp-block-group">

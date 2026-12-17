@@ -6,8 +6,8 @@
  * Description: A strong bottom CTA section with avatar social proof, guarantee badge, and gradient background.
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"},"margin":{"top":"0px","bottom":"0px"}}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-base-background-color has-background" style="margin-top:0px;margin-bottom:0px;padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"},"margin":{"top":"0px","bottom":"0px"}}},"backgroundColor":"surface","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-background-color has-background" id="contact" style="margin-top:0px;margin-bottom:0px;padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
 
 	<!-- wp:group {"align":"wide","className":"bharat-glass","style":{"spacing":{"padding":{"top":"4rem","right":"3rem","bottom":"3rem","left":"3rem"}},"border":{"radius":"20px"}},"layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignwide bharat-glass" style="border-radius:20px;padding-top:4rem;padding-right:3rem;padding-bottom:3rem;padding-left:3rem">
