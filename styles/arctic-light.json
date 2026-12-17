@@ -1,0 +1,56 @@
+{
+	"version": 3,
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"title": "Arctic Light",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#F8FAFC",
+					"name": "Arctic White"
+				},
+				{
+					"slug": "surface",
+					"color": "#FFFFFF",
+					"name": "Pure Surface"
+				},
+				{
+					"slug": "primary",
+					"color": "#4F46E5",
+					"name": "Indigo Ink"
+				},
+				{
+					"slug": "secondary",
+					"color": "#06B6D4",
+					"name": "Teal Cyan"
+				},
+				{
+					"slug": "text",
+					"color": "#0F172A",
+					"name": "Slate Dark"
+				},
+				{
+					"slug": "text-muted",
+					"color": "#64748B",
+					"name": "Cool Slate"
+				},
+				{
+					"slug": "success",
+					"color": "#10B981",
+					"name": "Success"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "#FFFFFF"
+				}
+			}
+		}
+	}
+}

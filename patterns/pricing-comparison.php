@@ -13,9 +13,19 @@
 	<h2 class="wp-block-heading has-text-align-center" style="margin-bottom:0.75rem;font-weight:700">Transparent Pricing for <span class="bharat-gradient-text">Every Stage</span></h2>
 	<!-- /wp:heading -->
 
-	<!-- wp:paragraph {"align":"center","textColor":"text-muted","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|lg"}}}} -->
-	<p class="has-text-align-center has-text-muted-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--lg)">Start free, scale as you grow. No hidden fees.</p>
+	<!-- wp:paragraph {"align":"center","textColor":"text-muted","style":{"spacing":{"margin":{"bottom":"1.5rem"}}}} -->
+	<p class="has-text-align-center has-text-muted-color has-text-color" style="margin-bottom:1.5rem">Start free, scale as you grow. No hidden fees.</p>
 	<!-- /wp:paragraph -->
+
+	<!-- wp:html -->
+	<div class="bharat-pricing-toggle-wrap">
+		<input type="radio" id="bharat-bill-monthly" name="bharat-billing" class="bharat-bill-radio" checked>
+		<input type="radio" id="bharat-bill-yearly" name="bharat-billing" class="bharat-bill-radio">
+		<div class="bharat-pricing-toggle-pill" role="group" aria-label="Billing cycle">
+			<label for="bharat-bill-monthly" class="bharat-bill-lbl">Monthly</label>
+			<label for="bharat-bill-yearly" class="bharat-bill-lbl">Yearly <span class="bharat-save-tag">Save 20%</span></label>
+		</div>
+	<!-- /wp:html -->
 
 	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"1.25rem"}}}} -->
 	<div class="wp-block-columns alignwide">
@@ -54,7 +64,7 @@
 			<h6 class="wp-block-heading has-primary-color has-text-color" style="font-size:0.8125rem;font-weight:500;margin-top:0;margin-bottom:0.5rem">Pro</h6>
 			<!-- /wp:heading -->
 			<!-- wp:heading {"level":2,"textColor":"text","style":{"spacing":{"margin":{"bottom":"1.25rem","top":"0"}}}} -->
-			<h2 class="wp-block-heading has-text-color has-text-color" style="margin-top:0;margin-bottom:1.25rem"><span style="font-size:2.5rem;font-weight:800">$49</span><span style="font-size:1rem;font-weight:400;color:var(--wp--preset--color--text-muted)"> /mo</span></h2>
+			<h2 class="wp-block-heading has-text-color has-text-color" style="margin-top:0;margin-bottom:1.25rem"><span class="bharat-price-monthly"><span style="font-size:2.5rem;font-weight:800">$49</span><span style="font-size:1rem;font-weight:400;color:var(--wp--preset--color--text-muted)"> /mo</span></span><span class="bharat-price-yearly"><span style="font-size:2.5rem;font-weight:800">$39</span><span style="font-size:1rem;font-weight:400;color:var(--wp--preset--color--text-muted)"> /mo</span></span></h2>
 			<!-- /wp:heading -->
 			<!-- wp:html -->
 			<ul style="list-style:none;padding:0;margin:0 0 1.75rem 0;display:flex;flex-direction:column;gap:0.5rem;font-size:0.875rem;color:var(--wp--preset--color--text-muted);">
@@ -100,6 +110,10 @@
 
 	</div>
 	<!-- /wp:columns -->
+
+	<!-- wp:html -->
+	</div>
+	<!-- /wp:html -->
 
 </div>
 <!-- /wp:group -->

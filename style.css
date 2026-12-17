@@ -6,7 +6,7 @@ Description: A high-conversion, futuristic Block Theme designed for AI SaaS, dig
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Version: 2.2.5
+Version: 3.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: bharat-ai-marketing
@@ -2196,990 +2196,8 @@ body.has-light-base-background-color .bharat-pro-calc-slider-wrapper {
 }
 
 /* ==========================================================================
-   FEATURE 2 & 8: REDESIGNED MODERN STICKY PROMO BAR (STANDARD, DIWALI & CHRISTMAS 2026)
+   HIGHLIGHT-BASED PROMOTING DESIGN SYSTEM
    ========================================================================== */
-
-:root {
-    --bharat-promo-height: 48px;
-}
-
-#bharat-promo-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100000;
-    background: linear-gradient(90deg, #090d16 0%, #1e1b4b 35%, #0f172a 70%, #172554 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    color: #ffffff;
-    font-size: 0.875rem;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-}
-
-/* Moving Shimmer Reflection */
-.bharat-promo-bar__shimmer {
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-    transform: skewX(-20deg);
-    animation: bharatPromoShimmer 6s infinite ease-in-out;
-    pointer-events: none;
-}
-
-@keyframes bharatPromoShimmer {
-    0% {
-        left: -100%;
-    }
-
-    30%,
-    100% {
-        left: 200%;
-    }
-}
-
-.bharat-promo-bar__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.55rem 1.25rem;
-    max-width: 1440px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
-}
-
-/* Badge (Left) */
-.bharat-promo-bar__badge-wrapper {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.bharat-promo-bar__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(124, 58, 237, 0.22);
-    border: 1px solid rgba(167, 139, 250, 0.45);
-    color: #e9d5ff;
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    box-shadow: 0 0 10px rgba(124, 58, 237, 0.25);
-}
-
-.bharat-promo-bar__badge-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #06b6d4;
-    box-shadow: 0 0 8px #06b6d4;
-    animation: bharatPulseDot 1.8s infinite;
-}
-
-@keyframes bharatPulseDot {
-
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.35);
-        opacity: 0.6;
-    }
-}
-
-/* Center Content (Ticker + Timer) */
-.bharat-promo-bar__center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    flex-grow: 1;
-    min-width: 0;
-}
-
-.bharat-promo-bar__ticker-wrap {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    min-width: 0;
-    text-align: center;
-}
-
-.bharat-promo-bar__ticker {
-    display: inline-block;
-    font-weight: 500;
-    line-height: 1.35;
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.bharat-promo-bar__ticker strong {
-    font-weight: 700;
-    color: #ffffff;
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__ticker strong {
-    color: #fde68a;
-}
-
-.bharat-promo-bar__claim-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(225, 29, 72, 0.18));
-    border: 1px solid rgba(251, 191, 36, 0.48);
-    border-radius: 9999px;
-    padding: 2px 12px;
-    color: #fef3c7;
-    box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
-}
-
-.bharat-promo-bar__claim-city {
-    color: #fbbf24;
-    font-weight: 800;
-    text-decoration: underline;
-    text-decoration-color: rgba(251, 191, 36, 0.55);
-    text-underline-offset: 2px;
-    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
-}
-
-/* Countdown Timer */
-.bharat-promo-bar__countdown {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.3);
-    padding: 3px 9px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.78rem;
-    color: #cbd5e1;
-    flex-shrink: 0;
-}
-
-.bharat-promo-bar__countdown-label {
-    font-weight: 600;
-    color: #94a3b8;
-    text-transform: uppercase;
-    font-size: 0.7rem;
-    letter-spacing: 0.4px;
-}
-
-.bharat-promo-bar__countdown-timer {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: #f59e0b;
-}
-
-.bharat-promo-bar__countdown-timer .timer-box {
-    background: rgba(245, 158, 11, 0.18);
-    color: #fbbf24;
-    padding: 1px 4px;
-    border-radius: 4px;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.bharat-promo-bar__countdown-timer .timer-sep {
-    color: rgba(255, 255, 255, 0.5);
-    font-weight: 400;
-}
-
-/* Actions (Right: CTA Button & Dismiss) */
-.bharat-promo-bar__actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 5;
-    pointer-events: auto;
-}
-
-.bharat-promo-bar__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-    color: #0f172a;
-    font-weight: 700;
-    font-size: 0.8125rem;
-    padding: 5px 14px;
-    border-radius: 9999px;
-    text-decoration: none;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
-    position: relative;
-    z-index: 6;
-    pointer-events: auto;
-    cursor: pointer;
-}
-
-.bharat-promo-bar__cta:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.6);
-    background: #ffffff;
-    color: #6d28d9;
-}
-
-.bharat-promo-bar__cta-icon {
-    transition: transform 0.2s ease;
-}
-
-.bharat-promo-bar__cta:hover .bharat-promo-bar__cta-icon {
-    transform: translateX(3px);
-}
-
-/* Modern Dismiss Button */
-.bharat-promo-bar__dismiss {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    width: 26px;
-    height: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: #cbd5e1;
-    padding: 0;
-    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
-    flex-shrink: 0;
-}
-
-.bharat-promo-bar__dismiss:hover {
-    background: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    transform: rotate(90deg) scale(1.08);
-}
-
-/* ==========================================================================
-   DIWALI SPECIAL FESTIVE EDITION STYLING FOR PROMO BAR
-   ========================================================================== */
-#bharat-promo-bar.bharat-promo-bar--diwali {
-    background: linear-gradient(90deg, #2a0845 0%, #701a75 25%, #831843 50%, #9a3412 75%, #450a0a 100%);
-    border-bottom: 1px solid rgba(245, 158, 11, 0.4);
-    box-shadow: 0 4px 25px rgba(245, 158, 11, 0.25);
-}
-
-#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__badge {
-    background: rgba(245, 158, 11, 0.25);
-    border-color: rgba(245, 158, 11, 0.6);
-    color: #fef08a;
-    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
-}
-
-#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__badge-dot {
-    background: #f59e0b;
-    box-shadow: 0 0 8px #f59e0b;
-}
-
-#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__cta {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
-    color: #451a03;
-    font-weight: 800;
-    box-shadow: 0 2px 14px rgba(245, 158, 11, 0.5), 0 0 0 1px rgba(254, 240, 138, 0.6);
-}
-
-#bharat-promo-bar.bharat-promo-bar--diwali .bharat-promo-bar__cta:hover {
-    transform: translateY(-1px) scale(1.02);
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.75), 0 0 0 1px #ffffff;
-    background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
-    color: #3f1502;
-}
-
-/* Header & Admin Bar offset sync */
-html.bharat-promo-bar-active .wp-site-blocks,
-html.bharat-promo-bar-active body {
-    padding-top: var(--bharat-promo-height, 48px) !important;
-}
-
-body.admin-bar #bharat-promo-bar {
-    top: 32px;
-}
-
-html.bharat-promo-bar-active .bharat-floating-header {
-    top: calc(var(--bharat-promo-height, 48px) + 1rem);
-}
-
-html.bharat-promo-bar-active body.admin-bar .bharat-floating-header {
-    top: calc(32px + var(--bharat-promo-height, 48px) + 1rem);
-}
-
-@media (max-width: 1024px) {
-    html.bharat-promo-bar-active .bharat-floating-header {
-        top: calc(var(--bharat-promo-height, 48px) + 0.75rem);
-    }
-
-    html.bharat-promo-bar-active body.admin-bar .bharat-floating-header {
-        top: calc(32px + var(--bharat-promo-height, 48px) + 0.75rem);
-    }
-}
-
-@media (max-width: 782px) {
-    body.admin-bar #bharat-promo-bar {
-        top: 46px;
-    }
-
-    html.bharat-promo-bar-active body.admin-bar .bharat-floating-header {
-        top: calc(46px + var(--bharat-promo-height, 48px) + 0.75rem);
-    }
-}
-
-/* ==========================================================================
-   INDIAN FESTIVAL DIWALI BASE STYLE: DIPAK, ROCKET, ANAR, CHAKEDI & STAGE
-   ========================================================================== */
-
-/* Fullscreen Firework Canvas Stage — Hidden by default, shown ONLY when Diwali mode is active */
-.bharat-diwali-stage {
-    display: none !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9998;
-    overflow: hidden;
-}
-
-html.bharat-diwali-active .bharat-diwali-stage {
-    display: block !important;
-}
-
-#bharat-diwali-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* Overhead Toran & Fairy Lights — Hidden by default, shown ONLY when Diwali mode is active */
-.bharat-diwali-toran {
-    display: none !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 40px;
-    z-index: 99990;
-    pointer-events: none;
-    overflow: hidden;
-    transition: top 0.3s ease;
-}
-
-html.bharat-promo-bar-active .bharat-diwali-toran {
-    top: var(--bharat-promo-height, 48px);
-}
-
-html.bharat-diwali-active .bharat-diwali-toran {
-    display: block !important;
-}
-
-.bharat-diwali-toran__cable {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 14px;
-    border-bottom: 2px dashed rgba(245, 158, 11, 0.65);
-    border-radius: 50% / 12px;
-}
-
-.bharat-diwali-toran__bulbs {
-    display: flex;
-    justify-content: space-around;
-    padding: 0 10px;
-    position: relative;
-    top: 6px;
-}
-
-.toran-bulb {
-    width: 10px;
-    height: 16px;
-    border-radius: 50% 50% 40% 40%;
-    background: #fbbf24;
-    box-shadow: 0 0 12px #f59e0b, 0 0 20px rgba(245, 158, 11, 0.8);
-    transform-origin: top center;
-    animation: toranBulbSway 3s ease-in-out infinite alternate;
-}
-
-.toran-bulb:nth-child(2n) {
-    background: #ef4444;
-    box-shadow: 0 0 12px #dc2626, 0 0 20px rgba(239, 68, 68, 0.8);
-    animation-duration: 3.5s;
-    animation-delay: -0.5s;
-}
-
-.toran-bulb:nth-child(3n) {
-    background: #10b981;
-    box-shadow: 0 0 12px #059669, 0 0 20px rgba(16, 185, 129, 0.8);
-    animation-duration: 2.8s;
-    animation-delay: -1.2s;
-}
-
-.toran-flower {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #f97316 40%, #ea580c 100%);
-    box-shadow: 0 0 8px rgba(249, 115, 22, 0.7);
-    margin-top: 2px;
-}
-
-@keyframes toranBulbSway {
-    0% {
-        transform: rotate(-8deg);
-    }
-
-    100% {
-        transform: rotate(8deg);
-    }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   1. DIPAK (Diya / Deepam) with Realistic Flickering Flame
-   ───────────────────────────────────────────────────────────── */
-.bharat-diwali-diya {
-    position: fixed;
-    bottom: 18px;
-    z-index: 9999;
-    pointer-events: auto;
-    cursor: pointer;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.45));
-}
-
-.bharat-diwali-diya:hover {
-    transform: scale(1.12) translateY(-4px);
-}
-
-.bharat-diwali-diya--left {
-    left: 24px;
-}
-
-.bharat-diwali-diya--right {
-    right: 24px;
-}
-
-.diya-base-svg {
-    display: block;
-    width: 68px;
-    height: 48px;
-}
-
-/* Diya 3-Layer Flame */
-.diya-flame-container {
-    position: absolute;
-    top: -18px;
-    left: 28px;
-    width: 14px;
-    height: 24px;
-    pointer-events: none;
-}
-
-.bharat-diwali-diya--right .diya-flame-container {
-    left: 26px;
-}
-
-/* Outer Aura */
-.diya-flame-aura {
-    position: absolute;
-    top: -10px;
-    left: -14px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.45) 0%, rgba(245, 158, 11, 0.15) 50%, transparent 75%);
-    animation: diyaAuraPulse 2s ease-in-out infinite alternate;
-}
-
-/* Outer Flame */
-.diya-flame-outer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 14px;
-    height: 24px;
-    background: radial-gradient(ellipse at bottom, #f97316 0%, #ef4444 80%, transparent 100%);
-    border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
-    transform-origin: bottom center;
-    box-shadow: 0 0 12px #f97316, 0 0 24px rgba(245, 158, 11, 0.8);
-    animation: diyaFlameFlicker 0.8s ease-in-out infinite alternate;
-}
-
-/* Inner Bright Core */
-.diya-flame-inner {
-    position: absolute;
-    bottom: 2px;
-    left: 3px;
-    width: 8px;
-    height: 14px;
-    background: radial-gradient(ellipse at bottom, #ffffff 10%, #fef08a 60%, #fbbf24 100%);
-    border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
-    transform-origin: bottom center;
-    animation: diyaFlameCore 0.4s ease-in-out infinite alternate;
-}
-
-@keyframes diyaFlameFlicker {
-    0% {
-        transform: scale(1) rotate(-2deg);
-    }
-
-    50% {
-        transform: scale(1.08, 1.15) rotate(1deg);
-    }
-
-    100% {
-        transform: scale(0.95, 0.98) rotate(-1deg);
-    }
-}
-
-@keyframes diyaFlameCore {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.95;
-    }
-
-    100% {
-        transform: scale(1.1, 1.12) translateY(-1px);
-        opacity: 1;
-    }
-}
-
-@keyframes diyaAuraPulse {
-    0% {
-        transform: scale(0.9);
-        opacity: 0.7;
-    }
-
-    100% {
-        transform: scale(1.25);
-        opacity: 1;
-    }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   2. FLOWER POT (Anar / Kothi) Spark Fountain Prop
-   ───────────────────────────────────────────────────────────── */
-.bharat-diwali-prop--anar {
-    position: fixed;
-    bottom: 18px;
-    left: 108px;
-    z-index: 9999;
-    pointer-events: auto;
-    cursor: pointer;
-    transition: transform 0.25s ease;
-    filter: drop-shadow(0 6px 14px rgba(245, 158, 11, 0.4));
-}
-
-.bharat-diwali-prop--anar:hover {
-    transform: scale(1.1);
-}
-
-.anar-pot-svg {
-    display: block;
-    width: 44px;
-    height: 48px;
-}
-
-.anar-nozzle-glow {
-    position: absolute;
-    top: -2px;
-    left: 17px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 14px #fbbf24, 0 0 28px #f59e0b;
-    animation: anarNozzlePulse 0.3s infinite alternate;
-}
-
-@keyframes anarNozzlePulse {
-    0% {
-        transform: scale(0.85);
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: scale(1.2);
-        opacity: 1;
-    }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   3. CHAKEDI (Chakri / Ground Spinner) Prop
-   ───────────────────────────────────────────────────────────── */
-.bharat-diwali-prop--chakri {
-    position: fixed;
-    bottom: 18px;
-    right: 108px;
-    z-index: 9999;
-    pointer-events: auto;
-    cursor: pointer;
-    transition: transform 0.25s ease;
-    filter: drop-shadow(0 6px 16px rgba(239, 68, 68, 0.45));
-}
-
-.bharat-diwali-prop--chakri:hover {
-    transform: scale(1.12);
-}
-
-.chakri-disc-svg {
-    display: block;
-    width: 46px;
-    height: 46px;
-    transform-origin: center center;
-    animation: chakriSpin 0.35s linear infinite;
-}
-
-.bharat-diwali-prop--chakri.chakri-turbo .chakri-disc-svg {
-    animation-duration: 0.12s;
-}
-
-@keyframes chakriSpin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.chakri-ground-aura {
-    position: absolute;
-    top: -6px;
-    left: -6px;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, rgba(239, 68, 68, 0.2) 50%, transparent 75%);
-    pointer-events: none;
-    animation: chakriAuraPulse 0.4s ease-in-out infinite alternate;
-}
-
-@keyframes chakriAuraPulse {
-    0% {
-        transform: scale(0.9);
-        opacity: 0.6;
-    }
-
-    100% {
-        transform: scale(1.15);
-        opacity: 1;
-    }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   4. FLOATING DIWALI CONTROLLER & LANDING PAGE TOGGLE
-   ───────────────────────────────────────────────────────────── */
-.bharat-diwali-floating-widget {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 100000;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    padding: 7px 16px;
-    border-radius: 9999px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(245, 158, 11, 0.25);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: #ffffff;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    user-select: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.bharat-diwali-floating-widget:hover {
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(245, 158, 11, 0.4);
-}
-
-.bharat-diwali-widget-icon {
-    font-size: 1.15rem;
-    display: flex;
-    align-items: center;
-    filter: drop-shadow(0 0 6px #f59e0b);
-}
-
-.bharat-diwali-widget-title {
-    color: #fef08a;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    white-space: nowrap;
-}
-
-/* Toggle Switch */
-.bharat-diwali-switch {
-    position: relative;
-    display: inline-block;
-    width: 44px;
-    height: 24px;
-    cursor: pointer;
-    margin: 0;
-}
-
-.bharat-diwali-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-    position: absolute;
-}
-
-.bharat-diwali-switch__slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #475569;
-    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.bharat-diwali-switch__slider:before {
-    position: absolute;
-    content: "";
-    height: 18px;
-    width: 18px;
-    left: 3px;
-    bottom: 2px;
-    background-color: #ffffff;
-    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    border-radius: 50%;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-}
-
-.bharat-diwali-switch input:checked+.bharat-diwali-switch__slider {
-    background: linear-gradient(90deg, #f59e0b, #ea580c);
-    box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
-}
-
-.bharat-diwali-switch input:checked+.bharat-diwali-switch__slider:before {
-    transform: translateX(20px);
-}
-
-/* Rocket Launch Quick Button */
-.bharat-diwali-btn-rocket {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 9999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: background 0.2s ease, transform 0.2s ease;
-    white-space: nowrap;
-}
-
-.bharat-diwali-btn-rocket:hover {
-    background: rgba(245, 158, 11, 0.3);
-    border-color: rgba(245, 158, 11, 0.6);
-    transform: translateY(-1px);
-    color: #fef08a;
-}
-
-/* Sound Toggle */
-.bharat-diwali-btn-sound {
-    background: transparent;
-    border: none;
-    color: #94a3b8;
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    transition: color 0.2s ease;
-}
-
-.bharat-diwali-btn-sound:hover {
-    color: #ffffff;
-}
-
-/* Celebratory Toast */
-.bharat-diwali-toast {
-    position: fixed;
-    bottom: 84px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: linear-gradient(135deg, #78350f, #451a03);
-    border: 1px solid rgba(245, 158, 11, 0.6);
-    color: #fef08a;
-    padding: 10px 20px;
-    border-radius: 10px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(245, 158, 11, 0.3);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 100001;
-    text-align: center;
-}
-
-.bharat-diwali-toast.is-visible {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* ==========================================================================
-   RESPONSIVE DESIGN (TABLETS & MOBILE)
-   ========================================================================== */
-@media (max-width: 900px) {
-    .bharat-promo-bar__countdown {
-        display: none;
-    }
-}
-
-@media (max-width: 768px) {
-    .bharat-promo-bar__inner {
-        padding: 0.45rem 1rem;
-        gap: 0.5rem;
-    }
-
-    .bharat-promo-bar__badge {
-        font-size: 0.7rem;
-        padding: 2px 7px;
-    }
-
-    .bharat-promo-bar__ticker {
-        font-size: 0.8125rem;
-    }
-
-    .bharat-promo-bar__cta {
-        padding: 4px 10px;
-        font-size: 0.75rem;
-    }
-
-    .bharat-diwali-prop--anar {
-        left: 80px;
-        transform: scale(0.85);
-    }
-
-    .bharat-diwali-prop--chakri {
-        right: 80px;
-        transform: scale(0.85);
-    }
-
-    .bharat-diwali-diya--left {
-        left: 12px;
-        transform: scale(0.85);
-    }
-
-    .bharat-diwali-diya--right {
-        right: 12px;
-        transform: scale(0.85);
-    }
-
-    .bharat-diwali-floating-widget {
-        bottom: 12px;
-        padding: 6px 12px;
-        gap: 8px;
-    }
-
-    .bharat-diwali-btn-rocket {
-        display: none;
-    }
-}
-
-@media (max-width: 480px) {
-    .bharat-promo-bar__badge-wrapper {
-        display: none;
-    }
-
-    .bharat-promo-bar__ticker-wrap {
-        font-size: 0.78rem;
-    }
-
-    .bharat-diwali-prop--anar,
-    .bharat-diwali-prop--chakri {
-        display: none;
-        /* Keep clean on small mobile, Diyas & Rockets continue */
-    }
-}
-
-/* ==========================================================================
-   CHRISTMAS 2026 SPECIAL & HIGHLIGHT-BASED PROMOTING DESIGN SYSTEM
-   ========================================================================== */
-
-/* --- Christmas 2026 Sticky Promo Bar Variant --- */
-#bharat-promo-bar.bharat-promo-bar--christmas {
-    background: linear-gradient(90deg, #07140f 0%, #0e231b 32%, #4c0519 65%, #0e231b 100%);
-    border-bottom: 1px solid rgba(251, 191, 36, 0.38);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 1px 18px rgba(225, 29, 72, 0.22);
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__badge {
-    background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(251, 191, 36, 0.2));
-    border-color: rgba(251, 191, 36, 0.55);
-    color: #fef3c7;
-    box-shadow: 0 0 14px rgba(225, 29, 72, 0.35);
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__badge-dot {
-    background: #fbbf24;
-    box-shadow: 0 0 10px #fbbf24;
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__countdown {
-    background: rgba(7, 20, 15, 0.65);
-    border-color: rgba(251, 191, 36, 0.25);
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__countdown-timer .timer-box {
-    background: rgba(225, 29, 72, 0.22);
-    color: #fde68a;
-    border-color: rgba(251, 191, 36, 0.35);
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__cta {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-    color: #1f1202;
-    font-weight: 800;
-    box-shadow: 0 2px 14px rgba(251, 191, 36, 0.45), 0 0 0 1px rgba(254, 243, 199, 0.6);
-}
-
-#bharat-promo-bar.bharat-promo-bar--christmas .bharat-promo-bar__cta:hover {
-    background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
-    color: #07140f;
-    box-shadow: 0 4px 20px rgba(251, 191, 36, 0.65), 0 0 0 1px #ffffff;
-}
 
 /* --- Highlight-Based Promoting Utilities --- */
 .bharat-highlight-pill {
@@ -3387,6 +2405,223 @@ body.has-light-base-background-color .bharat-icon-box {
 
 body.has-light-base-background-color .bharat-bento-swatches span {
     border-color: rgba(15, 23, 42, 0.15);
+}
+
+/* ==========================================================================
+   V3.0: PRICING TOGGLE, COPY PROMPT, INTEGRATIONS HUB & CASE STUDIES
+   ========================================================================== */
+
+/* --- Pure-CSS Monthly / Yearly Pricing Toggle --- */
+.bharat-pricing-toggle-wrap {
+    width: 100%;
+}
+
+.bharat-bill-radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.bharat-pricing-toggle-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: fit-content;
+    margin: 0 auto 2rem;
+    padding: 5px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.bharat-bill-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--wp--preset--color--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.bharat-save-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--wp--preset--color--success) 18%, transparent);
+    color: var(--wp--preset--color--success);
+}
+
+#bharat-bill-monthly:checked ~ .bharat-pricing-toggle-pill label[for="bharat-bill-monthly"],
+#bharat-bill-yearly:checked ~ .bharat-pricing-toggle-pill label[for="bharat-bill-yearly"] {
+    background: var(--wp--preset--color--primary);
+    color: var(--wp--preset--color--base);
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent);
+}
+
+body.has-light-base-background-color .bharat-pricing-toggle-pill {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+body.has-light-base-background-color #bharat-bill-monthly:checked ~ .bharat-pricing-toggle-pill label[for="bharat-bill-monthly"],
+body.has-light-base-background-color #bharat-bill-yearly:checked ~ .bharat-pricing-toggle-pill label[for="bharat-bill-yearly"] {
+    color: #FFFFFF;
+}
+
+.bharat-price-yearly {
+    display: none;
+}
+
+#bharat-bill-yearly:checked ~ .wp-block-columns .bharat-price-monthly {
+    display: none;
+}
+
+#bharat-bill-yearly:checked ~ .wp-block-columns .bharat-price-yearly {
+    display: inline;
+}
+
+/* --- 1-Click Copy Prompt Button --- */
+.bharat-prompt-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.bharat-copy-prompt-btn {
+    background: color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--primary) 32%, transparent);
+    color: var(--wp--preset--color--primary);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.bharat-copy-prompt-btn:hover {
+    background: var(--wp--preset--color--primary);
+    color: var(--wp--preset--color--base);
+}
+
+.bharat-copy-prompt-btn.is-copied {
+    background: var(--wp--preset--color--success);
+    border-color: var(--wp--preset--color--success);
+    color: #FFFFFF;
+}
+
+body.has-light-base-background-color .bharat-copy-prompt-btn:hover {
+    color: #FFFFFF;
+}
+
+/* --- AI Integrations Hub --- */
+.bharat-integrations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.bharat-integration-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    border-radius: 16px;
+}
+
+.bharat-integration-title {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--wp--preset--color--text);
+}
+
+.bharat-integration-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--wp--preset--color--text-muted);
+}
+
+@media (max-width: 1024px) {
+    .bharat-integrations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .bharat-integrations-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Before vs. After Case Study Results --- */
+.bharat-case-metric {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--wp--preset--color--primary) 0%, var(--wp--preset--color--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.25rem;
+    line-height: 1.1;
+}
+
+.bharat-case-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--wp--preset--color--text);
+}
+
+.bharat-case-compare > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.has-light-base-background-color .bharat-case-compare > div {
+    background: rgba(15, 23, 42, 0.03);
+    border-color: rgba(15, 23, 42, 0.07);
+}
+
+.bharat-case-lbl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--wp--preset--color--text-muted);
+}
+
+body.has-light-base-background-color .bharat-case-lbl {
+    background: rgba(15, 23, 42, 0.08);
+}
+
+.bharat-case-lbl--after {
+    background: color-mix(in srgb, var(--wp--preset--color--success) 18%, transparent);
+    color: var(--wp--preset--color--success);
 }
 
 /* ==========================================================================

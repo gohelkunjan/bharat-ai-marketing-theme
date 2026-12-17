@@ -39,7 +39,10 @@
 			</div>
 			<h3 class="bharat-prompt-title">High-ROAS Hook Generator</h3>
 			<div class="bharat-prompt-code">"Write 5 scroll-stopping Meta ad hooks targeting [ICP] struggling with [pain point], ending with a curiosity CTA."</div>
-			<div class="bharat-prompt-footer">Expected Lift: <strong>+28% Avg. CTR</strong></div>
+			<div class="bharat-prompt-footer-row">
+				<span class="bharat-prompt-footer">Expected Lift: <strong>+28% Avg. CTR</strong></span>
+				<button type="button" class="bharat-copy-prompt-btn">Copy Prompt</button>
+			</div>
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->
@@ -55,7 +58,10 @@
 			</div>
 			<h3 class="bharat-prompt-title">Topic Cluster Architect</h3>
 			<div class="bharat-prompt-code">"Build a 6-article pillar-and-cluster SEO roadmap for [product] targeting high-intent bottom-of-funnel keywords."</div>
-			<div class="bharat-prompt-footer">Expected Lift: <strong>3.2x Organic Leads</strong></div>
+			<div class="bharat-prompt-footer-row">
+				<span class="bharat-prompt-footer">Expected Lift: <strong>3.2x Organic Leads</strong></span>
+				<button type="button" class="bharat-copy-prompt-btn">Copy Prompt</button>
+			</div>
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->
@@ -71,7 +77,10 @@
 			</div>
 			<h3 class="bharat-prompt-title">Win-Back Sequence</h3>
 			<div class="bharat-prompt-code">"Draft a 3-email holiday win-back sequence for trial users highlighting [top feature] and a 48-hour bonus."</div>
-			<div class="bharat-prompt-footer">Expected Lift: <strong>+19% Trial Recovery</strong></div>
+			<div class="bharat-prompt-footer-row">
+				<span class="bharat-prompt-footer">Expected Lift: <strong>+19% Trial Recovery</strong></span>
+				<button type="button" class="bharat-copy-prompt-btn">Copy Prompt</button>
+			</div>
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->

@@ -228,6 +228,34 @@
 			"postTypes": [
 				"page"
 			]
+		},
+		{
+			"name": "page-landing",
+			"title": "Landing Page",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-pricing",
+			"title": "Pricing Page",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-about",
+			"title": "About & Team Page",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-contact",
+			"title": "Contact Page",
+			"postTypes": [
+				"page"
+			]
 		}
 	]
 }

@@ -1,0 +1,46 @@
+{
+	"version": 3,
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"title": "Royal Amethyst",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#090416",
+					"name": "Obsidian Violet"
+				},
+				{
+					"slug": "surface",
+					"color": "#130A2A",
+					"name": "Amethyst Surface"
+				},
+				{
+					"slug": "primary",
+					"color": "#A855F7",
+					"name": "Electric Violet"
+				},
+				{
+					"slug": "secondary",
+					"color": "#38BDF8",
+					"name": "Sky Cyan"
+				},
+				{
+					"slug": "text",
+					"color": "#F5F3FF",
+					"name": "Soft White"
+				},
+				{
+					"slug": "text-muted",
+					"color": "#A59EC4",
+					"name": "Lavender Muted"
+				},
+				{
+					"slug": "success",
+					"color": "#10B981",
+					"name": "Success"
+				}
+			]
+		}
+	}
+}

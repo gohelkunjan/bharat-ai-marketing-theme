@@ -3,7 +3,7 @@ Contributors: gohelkunjan
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.5
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, wide-blocks
@@ -54,6 +54,13 @@ Yes, Bharat AI Marketing is a 100% block-based theme supporting Full Site Editin
 The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/) unlocks 9 global style variations (including Christmas 2026) and exclusive blocks (like the ROI calculator, live AI chatbot, and typing headline effect).
 
 == Changelog ==
+
+= 3.0.0 =
+* New: Added **3 Free Built-in Site Editor Style Variations** (`styles/arctic-light.json`, `styles/emerald-saas.json`, `styles/amethyst-dark.json`) with automatic light-mode body class detection.
+* New: Added **AI Integrations Hub** pattern (`bharat-ai-marketing/ai-integrations-hub`) and **Before vs. After Case Study Results** pattern (`bharat-ai-marketing/case-study-results`).
+* New: Added **4 Dedicated Page Templates** (`Landing Page`, `Pricing Page`, `About & Team Page`, `Contact Page`) registered in `theme.json`.
+* New: Added pure-CSS **Monthly / Yearly Pricing Toggle** (Save 20%) in `patterns/pricing-comparison.php` and **1-Click Copy Prompt** buttons in `patterns/ai-prompt-showcase.php`.
+* Enhancement: Removed the Sticky Top Promo Bar and stripped ~985 lines of legacy promo-bar/Diwali CSS for faster page loads and cleaner WordPress.org compliance.
 
 = 2.2.5 =
 * New: Added **Bento Grid AI Showcase** pattern (`bharat-ai-marketing/bento-grid-showcase`) featuring an asymmetric SaaS Bento layout with live metric highlights and 1-click skin swatches.

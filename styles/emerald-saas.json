@@ -1,0 +1,46 @@
+{
+	"version": 3,
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"title": "Emerald SaaS",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#03120D",
+					"name": "Deep Emerald"
+				},
+				{
+					"slug": "surface",
+					"color": "#072017",
+					"name": "Forest Surface"
+				},
+				{
+					"slug": "primary",
+					"color": "#10B981",
+					"name": "Emerald Glow"
+				},
+				{
+					"slug": "secondary",
+					"color": "#34D399",
+					"name": "Mint Accent"
+				},
+				{
+					"slug": "text",
+					"color": "#F0FDF4",
+					"name": "Mint White"
+				},
+				{
+					"slug": "text-muted",
+					"color": "#94B8A8",
+					"name": "Sage Muted"
+				},
+				{
+					"slug": "success",
+					"color": "#22C55E",
+					"name": "Success"
+				}
+			]
+		}
+	}
+}

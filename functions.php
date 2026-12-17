@@ -312,7 +312,36 @@ function bharat_ai_body_classes( $classes ) {
 	if ( is_home() ) {
 		$classes[] = 'blog';
 	}
-	return $classes;
+
+	// Automatically add light-mode helper class when a light Style Variation (e.g. Arctic Light) is active.
+	if ( function_exists( 'wp_get_global_styles' ) ) {
+		$bg = wp_get_global_styles( array( 'color', 'background' ) );
+		if ( is_string( $bg ) ) {
+			$bg_lower = strtolower( trim( $bg ) );
+			if ( in_array( $bg_lower, array( '#f8fafc', '#ffffff', '#fff', 'var(--wp--preset--color--base)' ), true ) ) {
+				$palette = wp_get_global_settings( array( 'color', 'palette', 'theme' ) );
+				if ( is_array( $palette ) ) {
+					foreach ( $palette as $item ) {
+						if ( isset( $item['slug'], $item['color'] ) && 'base' === $item['slug'] ) {
+							$hex = ltrim( trim( $item['color'] ), '#' );
+							if ( 6 === strlen( $hex ) ) {
+								$r = hexdec( substr( $hex, 0, 2 ) );
+								$g = hexdec( substr( $hex, 2, 2 ) );
+								$b = hexdec( substr( $hex, 4, 2 ) );
+								$luminance = ( 0.299 * $r + 0.587 * $g + 0.114 * $b );
+								if ( $luminance > 170 ) {
+									$classes[] = 'has-light-base-background-color';
+								}
+							}
+							break;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return array_unique( $classes );
 }
 add_filter( 'body_class', 'bharat_ai_body_classes' );
 
@@ -654,177 +683,6 @@ function bharat_ai_show_promo_notice() {
 	<?php
 }
 // add_action( 'admin_notices', 'bharat_ai_show_promo_notice' );
-
-/**
- * Redesigned Sticky Top Promo Bar.
- * Hidden by default on user installations; shown when enabled in
- * Appearance > Bharat AI Theme or on WordPress.org / Playground previews.
- * Dismissed via JS localStorage; hidden when Pro is active.
- */
-function bharat_ai_sticky_promo_bar() {
-    if ( defined( 'BHARAT_AI_PRO_VERSION' ) ) {
-        return;
-    }
-    $site_url         = home_url();
-    $is_wporg_preview = ( false !== strpos( $site_url, 'wp-themes.com' ) || false !== strpos( $site_url, 'playground.wordpress.net' ) );
-    // Only display on WordPress.org live preview / Playground; hidden on user installations.
-    if ( ! $is_wporg_preview ) {
-        return;
-    }
-    $checkout_url = get_option( 'bharat_ai_pro_checkout_url', 'https://checkout.freemius.com/widget/30430/plan/50001/' );
-    ?>
-    <div id="bharat-promo-bar" class="bharat-promo-bar--christmas" role="banner" aria-label="<?php esc_attr_e( 'Christmas 2026 promotional offer', 'bharat-ai-marketing' ); ?>" style="display:none;">
-        <!-- Moving Shimmer Beam -->
-        <div class="bharat-promo-bar__shimmer" aria-hidden="true"></div>
-
-        <div class="bharat-promo-bar__inner">
-            <!-- Left: Pulsing Christmas 2026 Highlight Badge -->
-            <div class="bharat-promo-bar__badge-wrapper">
-                <span class="bharat-promo-bar__badge">
-                    <span class="bharat-promo-bar__badge-dot"></span>
-                    <span class="bharat-promo-bar__badge-text">🎄 CHRISTMAS 2026</span>
-                </span>
-            </div>
-
-            <!-- Center: Rotating Highlight Ticker + Countdown Timer -->
-            <div class="bharat-promo-bar__center">
-                <div class="bharat-promo-bar__ticker-wrap">
-                    <span id="bharat-promo-ticker" class="bharat-promo-bar__ticker">
-                        🎄 <strong>Christmas 2026 Special:</strong> Unlock Pro Addon &amp; Holiday Skin for just <strong>$19/yr</strong>!
-                    </span>
-                </div>
-
-                <div class="bharat-promo-bar__countdown" id="bharat-promo-countdown" title="<?php esc_attr_e( 'Christmas 2026 limited time offer', 'bharat-ai-marketing' ); ?>">
-                    <span class="bharat-promo-bar__countdown-label">Ends in:</span>
-                    <span class="bharat-promo-bar__countdown-timer">
-                        <span class="timer-box" id="b-hours">04</span><span class="timer-sep">:</span>
-                        <span class="timer-box" id="b-mins">36</span><span class="timer-sep">:</span>
-                        <span class="timer-box" id="b-secs">20</span>
-                    </span>
-                </div>
-            </div>
-
-            <!-- Right: High-Converting CTA & Accessible Dismiss Button -->
-            <div class="bharat-promo-bar__actions">
-                <a href="<?php echo esc_url( $checkout_url ); ?>" target="_blank" rel="noopener noreferrer" class="bharat-promo-bar__cta">
-                    <span class="bharat-promo-bar__cta-text"><?php esc_html_e( 'Claim Holiday Deal', 'bharat-ai-marketing' ); ?></span>
-                    <svg class="bharat-promo-bar__cta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </a>
-
-                <button id="bharat-promo-bar-dismiss" class="bharat-promo-bar__dismiss" aria-label="<?php esc_attr_e( 'Dismiss offer bar', 'bharat-ai-marketing' ); ?>" title="<?php esc_attr_e( 'Dismiss', 'bharat-ai-marketing' ); ?>">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-    <script>
-    (function() {
-        var bar = document.getElementById('bharat-promo-bar');
-        var btn = document.getElementById('bharat-promo-bar-dismiss');
-        if (!bar) return;
-        if (localStorage.getItem('bharat_promo_dismissed') === '1') return;
-
-        bar.style.display = 'block';
-        document.documentElement.classList.add('bharat-promo-bar-active');
-
-        // Dynamically compute exact bar height for seamless body padding
-        function updateBarHeight() {
-            if (bar && bar.offsetHeight) {
-                document.documentElement.style.setProperty('--bharat-promo-height', bar.offsetHeight + 'px');
-            }
-        }
-        updateBarHeight();
-        window.addEventListener('resize', updateBarHeight);
-
-        btn && btn.addEventListener('click', function() {
-            bar.style.transform = 'translateY(-100%)';
-            bar.style.opacity = '0';
-            setTimeout(function() {
-                bar.style.display = 'none';
-                document.documentElement.classList.remove('bharat-promo-bar-active');
-                document.documentElement.style.removeProperty('--bharat-promo-height');
-            }, 350);
-            localStorage.setItem('bharat_promo_dismissed', '1');
-        });
-
-        // Live synchronized countdown timer (ends midnight or persistent urgency)
-        function initCountdown() {
-            var hEl = document.getElementById('b-hours');
-            var mEl = document.getElementById('b-mins');
-            var sEl = document.getElementById('b-secs');
-            if (!hEl || !mEl || !sEl) return;
-
-            var targetTime = Date.now() + (4 * 3600 + 36 * 60 + 20) * 1000;
-            function tick() {
-                var remaining = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
-                if (remaining <= 0) {
-                    targetTime = Date.now() + 6 * 3600 * 1000;
-                    remaining = 6 * 3600;
-                }
-                var h = Math.floor(remaining / 3600);
-                var m = Math.floor((remaining % 3600) / 60);
-                var s = remaining % 60;
-                hEl.textContent = (h < 10 ? '0' : '') + h;
-                mEl.textContent = (m < 10 ? '0' : '') + m;
-                sEl.textContent = (s < 10 ? '0' : '') + s;
-            }
-            setInterval(tick, 1000);
-            tick();
-        }
-        initCountdown();
-
-        // Dynamic ticker animation with sliding messages
-        var ticker = document.getElementById('bharat-promo-ticker');
-        if (ticker) {
-            var standardMessages = [
-                "🎄 <strong>Christmas 2026 Special:</strong> Unlock Pro Addon &amp; Holiday Skin for just <strong>$19/yr</strong>!",
-                "✨ <strong>Highlight Feature:</strong> 9 Global Style Variations, AI Chatbot &amp; ROI Calculator included!",
-                "🎁 <strong>Holiday Bonus:</strong> 7-Day Money-Back Guarantee — 100% Risk-Free Trial!",
-                "⭐ <strong>Trusted by 100+ Active Sites:</strong> Boost marketing conversions this holiday season!"
-            ];
-            var cities = [
-                "Mumbai, India", "New Delhi, India", "Bengaluru, India", "Hyderabad, India", "Pune, India",
-                "Ahmedabad, India", "Surat, India", "Chennai, India", "Kolkata, India", "Jaipur, India",
-                "New York, USA", "San Francisco, USA", "Austin, USA", "Chicago, USA",
-                "London, UK", "Manchester, UK", "Toronto, Canada", "Vancouver, Canada",
-                "Sydney, Australia", "Melbourne, Australia", "Dubai, UAE", "Abu Dhabi, UAE",
-                "Singapore, Singapore", "Tokyo, Japan", "Osaka, Japan", "Seoul, South Korea",
-                "Berlin, Germany", "Munich, Germany", "Paris, France", "Amsterdam, Netherlands",
-                "Zurich, Switzerland", "Dublin, Ireland", "Stockholm, Sweden"
-            ];
-            var pool = standardMessages;
-            var index = 0;
-
-            setInterval(function() {
-                ticker.style.opacity = '0';
-                ticker.style.transform = 'translateY(6px)';
-                setTimeout(function() {
-                    var showSale = Math.random() > 0.45;
-                    var finalMsg = "";
-                    if (showSale) {
-                        var city = cities[Math.floor(Math.random() * cities.length)];
-                        finalMsg = '<span class="bharat-promo-bar__claim-pill">🔔 <strong>1 Pro License</strong> just claimed in <span class="bharat-promo-bar__claim-city">' + city + '</span>!</span>';
-                    } else {
-                        index = (index + 1) % pool.length;
-                        finalMsg = pool[index];
-                    }
-                    ticker.innerHTML = finalMsg;
-                    ticker.style.opacity = '1';
-                    ticker.style.transform = 'translateY(0)';
-                }, 300);
-            }, 4000);
-        }
-    })();
-    </script>
-    <?php
-}
-add_action( 'wp_body_open', 'bharat_ai_sticky_promo_bar' );
 
 /**
  * Performance: Add loading="lazy" to all <img> tags rendered inside
