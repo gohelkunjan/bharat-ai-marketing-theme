@@ -31,7 +31,7 @@
 		<!-- wp:column {"style":{"spacing":{"padding":{"top":"1rem","right":"1rem","bottom":"1rem","left":"1rem"}}}} -->
 		<div class="wp-block-column" style="padding-top:1rem;padding-right:1rem;padding-bottom:1rem;padding-left:1rem">
 			<!-- wp:paragraph {"align":"center"} -->
-			<p class="has-text-align-center"><span class="bharat-badge" style="background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.3); color:#10B981; margin-bottom:0.75rem;">+310% Lift</span></p>
+			<p class="has-text-align-center"><span class="bharat-badge" style="background:color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent); border-color:color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent); color:var(--wp--preset--color--primary); margin-bottom:0.75rem;">+310% Lift</span></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"textAlign":"center","level":3,"style":{"typography":{"fontSize":"clamp(2.5rem, 3.5vw, 3.2rem)","fontWeight":"800"},"spacing":{"margin":{"top":"0px","bottom":"0.35rem"}}}} -->
 			<h3 class="wp-block-heading has-text-align-center bharat-gradient-text" style="margin-top:0px;margin-bottom:0.35rem;font-size:clamp(2.5rem, 3.5vw, 3.2rem);font-weight:800">3.4x</h3>
@@ -48,7 +48,7 @@
 		<!-- wp:column {"style":{"spacing":{"padding":{"top":"1rem","right":"1rem","bottom":"1rem","left":"1rem"}}}} -->
 		<div class="wp-block-column" style="padding-top:1rem;padding-right:1rem;padding-bottom:1rem;padding-left:1rem">
 			<!-- wp:paragraph {"align":"center"} -->
-			<p class="has-text-align-center"><span class="bharat-badge" style="background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.3); color:#10B981; margin-bottom:0.75rem;">10x Speed</span></p>
+			<p class="has-text-align-center"><span class="bharat-badge" style="background:color-mix(in srgb, var(--wp--preset--color--secondary) 12%, transparent); border-color:color-mix(in srgb, var(--wp--preset--color--secondary) 30%, transparent); color:var(--wp--preset--color--secondary); margin-bottom:0.75rem;">10x Speed</span></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"textAlign":"center","level":3,"style":{"typography":{"fontSize":"clamp(2.5rem, 3.5vw, 3.2rem)","fontWeight":"800"},"spacing":{"margin":{"top":"0px","bottom":"0.35rem"}}}} -->
 			<h3 class="wp-block-heading has-text-align-center bharat-gradient-text" style="margin-top:0px;margin-bottom:0.35rem;font-size:clamp(2.5rem, 3.5vw, 3.2rem);font-weight:800">1.2M+</h3>
@@ -65,7 +65,7 @@
 		<!-- wp:column {"style":{"spacing":{"padding":{"top":"1rem","right":"1rem","bottom":"1rem","left":"1rem"}}}} -->
 		<div class="wp-block-column" style="padding-top:1rem;padding-right:1rem;padding-bottom:1rem;padding-left:1rem">
 			<!-- wp:paragraph {"align":"center"} -->
-			<p class="has-text-align-center"><span class="bharat-badge" style="background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.3); color:#10B981; margin-bottom:0.75rem;">-42% CAC</span></p>
+			<p class="has-text-align-center"><span class="bharat-badge" style="background:color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent); border-color:color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent); color:var(--wp--preset--color--primary); margin-bottom:0.75rem;">-42% CAC</span></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"textAlign":"center","level":3,"style":{"typography":{"fontSize":"clamp(2.5rem, 3.5vw, 3.2rem)","fontWeight":"800"},"spacing":{"margin":{"top":"0px","bottom":"0.35rem"}}}} -->
 			<h3 class="wp-block-heading has-text-align-center bharat-gradient-text" style="margin-top:0px;margin-bottom:0.35rem;font-size:clamp(2.5rem, 3.5vw, 3.2rem);font-weight:800">99.8%</h3>
@@ -82,7 +82,7 @@
 		<!-- wp:column {"style":{"spacing":{"padding":{"top":"1rem","right":"1rem","bottom":"1rem","left":"1rem"}}}} -->
 		<div class="wp-block-column" style="padding-top:1rem;padding-right:1rem;padding-bottom:1rem;padding-left:1rem">
 			<!-- wp:paragraph {"align":"center"} -->
-			<p class="has-text-align-center"><span class="bharat-badge" style="background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.3); color:#10B981; margin-bottom:0.75rem;">24/7 Live</span></p>
+			<p class="has-text-align-center"><span class="bharat-badge" style="background:color-mix(in srgb, var(--wp--preset--color--secondary) 12%, transparent); border-color:color-mix(in srgb, var(--wp--preset--color--secondary) 30%, transparent); color:var(--wp--preset--color--secondary); margin-bottom:0.75rem;">24/7 Live</span></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:heading {"textAlign":"center","level":3,"style":{"typography":{"fontSize":"clamp(2.5rem, 3.5vw, 3.2rem)","fontWeight":"800"},"spacing":{"margin":{"top":"0px","bottom":"0.35rem"}}}} -->
 			<h3 class="wp-block-heading has-text-align-center bharat-gradient-text" style="margin-top:0px;margin-bottom:0.35rem;font-size:clamp(2.5rem, 3.5vw, 3.2rem);font-weight:800">$85M+</h3>

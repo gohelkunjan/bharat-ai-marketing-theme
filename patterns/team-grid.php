@@ -205,7 +205,7 @@
 		<article class="bharat-team-card">
 			<div class="bharat-team-photo-wrap">
 				<div class="bharat-team-photo-placeholder" aria-hidden="true"
-					style="background:linear-gradient(135deg,color-mix(in srgb, #F59E0B 15%, transparent),color-mix(in srgb, var(--wp--preset--color--secondary) 15%, transparent));">
+					style="background:linear-gradient(135deg,color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent),color-mix(in srgb, var(--wp--preset--color--secondary) 15%, transparent));">
 					KS
 				</div>
 				<div class="bharat-team-photo-overlay"></div>

@@ -147,7 +147,7 @@
 			<div class="bharat-tc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
 			<p class="bharat-tc-quote">Onboarding was seamless. Within 48 hours, we had live dashboards pulling real-time data from every major channel. The support team is phenomenal.</p>
 			<div class="bharat-tc-author">
-				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444);" aria-hidden="true">RL</div>
+				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--primary),var(--wp--preset--color--secondary));" aria-hidden="true">RL</div>
 				<div>
 					<p class="bharat-tc-name">Riya Lal</p>
 					<p class="bharat-tc-role">Growth Lead, Sparkly</p>
