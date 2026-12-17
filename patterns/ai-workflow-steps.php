@@ -55,8 +55,8 @@
 		<!-- wp:column {"style":{"spacing":{"padding":{"top":"2rem","right":"2rem","bottom":"2rem","left":"2rem"}}}} -->
 		<div class="wp-block-column" style="padding-top:2rem;padding-right:2rem;padding-bottom:2rem;padding-left:2rem">
 			<!-- wp:html -->
-			<div style="width:56px; height:56px; border-radius:14px; background:color-mix(in srgb, var(--wp--preset--color--success) 8%, transparent); border:1px solid color-mix(in srgb, var(--wp--preset--color--success) 20%, transparent); display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;">
-				<span style="color:var(--wp--preset--color--success); font-weight:800; font-size:1.25rem;">03</span>
+			<div style="width:56px; height:56px; border-radius:14px; background:color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent); border:1px solid color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent); display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;">
+				<span style="color:var(--wp--preset--color--primary); font-weight:800; font-size:1.25rem;">03</span>
 			</div>
 			<!-- /wp:html -->
 			<!-- wp:heading {"level":4,"textColor":"text"} -->

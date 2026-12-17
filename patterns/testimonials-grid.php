@@ -121,7 +121,7 @@
 			<div class="bharat-tc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
 			<p class="bharat-tc-quote">The cleanest, most intuitive AI interface we've ever used. Integration took under a day, and the ROI was immediate. Truly game-changing for our team.</p>
 			<div class="bharat-tc-author">
-				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--secondary),var(--wp--preset--color--success, #10B981));" aria-hidden="true">MD</div>
+				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--secondary),var(--wp--preset--color--primary));" aria-hidden="true">MD</div>
 				<div>
 					<p class="bharat-tc-name">Marcus Doe</p>
 					<p class="bharat-tc-role">Founder of Nexus SaaS</p>
@@ -134,7 +134,7 @@
 			<div class="bharat-tc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
 			<p class="bharat-tc-quote">We reduced our customer acquisition cost by 40% in just three months. The AI-powered insights are incredibly accurate and actionable.</p>
 			<div class="bharat-tc-author">
-				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--success, #10B981),var(--wp--preset--color--primary));" aria-hidden="true">AK</div>
+				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--primary),var(--wp--preset--color--primary));" aria-hidden="true">AK</div>
 				<div>
 					<p class="bharat-tc-name">Amara Kofi</p>
 					<p class="bharat-tc-role">VP Marketing, DataVerse</p>
@@ -160,7 +160,7 @@
 			<div class="bharat-tc-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
 			<p class="bharat-tc-quote">Our email open rates jumped from 18% to 41% after implementing Bharat AI's personalization engine. The segmentation capabilities are unmatched in the market.</p>
 			<div class="bharat-tc-author">
-				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--primary),var(--wp--preset--color--success, #10B981));" aria-hidden="true">TM</div>
+				<div class="bharat-tc-avatar" style="background:linear-gradient(135deg,var(--wp--preset--color--primary),var(--wp--preset--color--primary));" aria-hidden="true">TM</div>
 				<div>
 					<p class="bharat-tc-name">Tomás Mendes</p>
 					<p class="bharat-tc-role">CTO, MarketWave</p>

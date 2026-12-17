@@ -3,7 +3,7 @@ Contributors: gohelkunjan
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, wide-blocks
@@ -54,6 +54,11 @@ Yes, Bharat AI Marketing is a 100% block-based theme supporting Full Site Editin
 The base theme works beautifully on its own, but the [Bharat AI Marketing Pro Addon](https://checkout.freemius.com/widget/30430/plan/50001/) unlocks 9 global style variations (including Christmas 2026) and exclusive blocks (like the ROI calculator, live AI chatbot, and typing headline effect).
 
 == Changelog ==
+
+= 3.0.1 =
+* Fix: Replaced all remaining decorative `--wp--preset--color--success` and hardcoded accent colors across `patterns/*.php` and `style.css` (Trust Bar icons, Services Glow Cards, AI Integrations Hub, AI Workflow Steps, How It Works, Hero KPI, Team Grid, Testimonials, Pricing Save tag, AI Prompt outcomes, Case Study badges) with `--wp--preset--color--primary` and `--wp--preset--color--secondary` so every section adapts 100% to any active style variation.
+* Fix: Updated `.bharat-separator` to use `--wp--preset--color--primary`.
+* Enhancement: Full compatibility with Bharat AI Pro Addon v1.4.1 (Glassmorphism 2.0, Global Trending Skins, and Block Editor preview parity).
 
 = 3.0.0 =
 * New: Added **3 Free Built-in Site Editor Style Variations** (`styles/arctic-light.json`, `styles/emerald-saas.json`, `styles/amethyst-dark.json`) with automatic light-mode body class detection.

@@ -157,7 +157,7 @@
 		<article class="bharat-team-card">
 			<div class="bharat-team-photo-wrap">
 				<div class="bharat-team-photo-placeholder" aria-hidden="true"
-					style="background:linear-gradient(135deg,color-mix(in srgb, var(--wp--preset--color--secondary) 15%, transparent),color-mix(in srgb, var(--wp--preset--color--success) 15%, transparent));">
+					style="background:linear-gradient(135deg,color-mix(in srgb, var(--wp--preset--color--secondary) 15%, transparent),color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent));">
 					RM
 				</div>
 				<div class="bharat-team-photo-overlay"></div>
@@ -181,7 +181,7 @@
 		<article class="bharat-team-card">
 			<div class="bharat-team-photo-wrap">
 				<div class="bharat-team-photo-placeholder" aria-hidden="true"
-					style="background:linear-gradient(135deg,color-mix(in srgb, var(--wp--preset--color--success) 15%, transparent),color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent));">
+					style="background:linear-gradient(135deg,color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent),color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent));">
 					AV
 				</div>
 				<div class="bharat-team-photo-overlay"></div>

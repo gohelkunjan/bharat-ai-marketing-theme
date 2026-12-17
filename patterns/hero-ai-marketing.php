@@ -68,9 +68,9 @@
 								<div style="font-size:0.6875rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;font-weight:600;">latency</div>
 								<div style="font-size:1.75rem;color:var(--wp--preset--color--secondary);font-weight:800;letter-spacing:-0.5px;line-height:1;">24ms</div>
 							</div>
-							<div style="background:rgba(255,255,255,0.03);border:1px solid color-mix(in srgb, var(--wp--preset--color--success) 15%, transparent);border-radius:12px;padding:1rem;text-align:left;">
+							<div style="background:rgba(255,255,255,0.03);border:1px solid color-mix(in srgb, var(--wp--preset--color--primary) 15%, transparent);border-radius:12px;padding:1rem;text-align:left;">
 								<div style="font-size:0.6875rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;font-weight:600;">uptime</div>
-								<div style="font-size:1.75rem;color:var(--wp--preset--color--success);font-weight:800;letter-spacing:-0.5px;line-height:1;">99.9%</div>
+								<div style="font-size:1.75rem;color:var(--wp--preset--color--primary);font-weight:800;letter-spacing:-0.5px;line-height:1;">99.9%</div>
 							</div>
 						</div>
 						

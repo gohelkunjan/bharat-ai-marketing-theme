@@ -63,7 +63,7 @@
 		<!-- wp:column {"className":"bharat-glass","style":{"spacing":{"padding":{"top":"2rem","right":"1.75rem","bottom":"2rem","left":"1.75rem"}},"border":{"radius":"18px"}}} -->
 		<div class="wp-block-column bharat-glass" style="border-radius:18px;padding-top:2rem;padding-right:1.75rem;padding-bottom:2rem;padding-left:1.75rem">
 			<!-- wp:html -->
-			<div style="width:50px; height:50px; border-radius:14px; background:color-mix(in srgb, var(--wp--preset--color--success) 12%, transparent); color:var(--wp--preset--color--success); border:1px solid color-mix(in srgb, var(--wp--preset--color--success) 30%, transparent); box-shadow:0 0 20px color-mix(in srgb, var(--wp--preset--color--success) 20%, transparent); display:flex; align-items:center; justify-content:center; font-size:1.125rem; font-weight:800; margin-bottom:1.5rem;">
+			<div style="width:50px; height:50px; border-radius:14px; background:color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent); color:var(--wp--preset--color--primary); border:1px solid color-mix(in srgb, var(--wp--preset--color--primary) 30%, transparent); box-shadow:0 0 20px color-mix(in srgb, var(--wp--preset--color--primary) 20%, transparent); display:flex; align-items:center; justify-content:center; font-size:1.125rem; font-weight:800; margin-bottom:1.5rem;">
 				03
 			</div>
 			<!-- /wp:html -->

@@ -70,7 +70,7 @@
 			<div class="bharat-bento-swatches" aria-hidden="true">
 				<span style="background:var(--wp--preset--color--primary);"></span>
 				<span style="background:var(--wp--preset--color--secondary);"></span>
-				<span style="background:var(--wp--preset--color--success);"></span>
+				<span style="background:var(--wp--preset--color--primary);"></span>
 			</div>
 		</div>
 

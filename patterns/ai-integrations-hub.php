@@ -48,7 +48,7 @@
 		</div>
 
 		<div class="bharat-integration-card bharat-glass">
-			<div class="bharat-icon-box" style="margin-bottom:0;background:color-mix(in srgb, var(--wp--preset--color--success) 12%, transparent);color:var(--wp--preset--color--success);width:46px;height:46px;border-radius:12px;">
+			<div class="bharat-icon-box" style="margin-bottom:0;background:color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);color:var(--wp--preset--color--primary);width:46px;height:46px;border-radius:12px;">
 				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
 			</div>
 			<div>
@@ -78,7 +78,7 @@
 		</div>
 
 		<div class="bharat-integration-card bharat-glass">
-			<div class="bharat-icon-box" style="margin-bottom:0;background:color-mix(in srgb, var(--wp--preset--color--success) 12%, transparent);color:var(--wp--preset--color--success);width:46px;height:46px;border-radius:12px;">
+			<div class="bharat-icon-box" style="margin-bottom:0;background:color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent);color:var(--wp--preset--color--primary);width:46px;height:46px;border-radius:12px;">
 				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
 			</div>
 			<div>

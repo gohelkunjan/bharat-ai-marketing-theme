@@ -77,7 +77,7 @@
 		<!-- wp:column {"className":"bharat-glass","style":{"spacing":{"padding":{"top":"2.25rem","right":"2rem","bottom":"2.25rem","left":"2rem"}},"border":{"radius":"20px"}}} -->
 		<div class="wp-block-column bharat-glass" style="border-radius:20px;padding-top:2.25rem;padding-right:2rem;padding-bottom:2.25rem;padding-left:2rem">
 			<!-- wp:html -->
-			<div class="bharat-icon-box" style="background:color-mix(in srgb, var(--wp--preset--color--success) 12%, transparent); color:var(--wp--preset--color--success); width:58px; height:58px; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.08);">
+			<div class="bharat-icon-box" style="background:color-mix(in srgb, var(--wp--preset--color--primary) 12%, transparent); color:var(--wp--preset--color--primary); width:58px; height:58px; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.08);">
 				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
 			</div>
 			<!-- /wp:html -->
@@ -89,10 +89,10 @@
 			<!-- /wp:paragraph -->
 			<!-- wp:html -->
 			<div style="display:flex; flex-wrap:wrap; gap:8px; margin:1.25rem 0 1rem 0;">
-				<span class="bharat-badge" style="margin:0; padding:4px 10px; font-size:0.75rem; text-transform:none; border-color:var(--wp--preset--color--success); color:var(--wp--preset--color--success);">● Personalization</span>
-				<span class="bharat-badge" style="margin:0; padding:4px 10px; font-size:0.75rem; text-transform:none; border-color:var(--wp--preset--color--success); color:var(--wp--preset--color--success);">● AI Agents</span>
+				<span class="bharat-badge" style="margin:0; padding:4px 10px; font-size:0.75rem; text-transform:none; border-color:var(--wp--preset--color--primary); color:var(--wp--preset--color--primary);">● Personalization</span>
+				<span class="bharat-badge" style="margin:0; padding:4px 10px; font-size:0.75rem; text-transform:none; border-color:var(--wp--preset--color--primary); color:var(--wp--preset--color--primary);">● AI Agents</span>
 			</div>
-			<p style="margin:1.5rem 0 0 0;"><a href="#learn-more" style="color:var(--wp--preset--color--success); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Explore Capability →</a></p>
+			<p style="margin:1.5rem 0 0 0;"><a href="#learn-more" style="color:var(--wp--preset--color--primary); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">Explore Capability →</a></p>
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->
